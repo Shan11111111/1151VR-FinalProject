@@ -3,6 +3,7 @@
     "com.google.xr.cardboard": "file:C:/Users/User/Desktop/cardboard-xr-plugin",
     "com.unity.device-simulator.devices": "1.0.1",
     "com.unity.inputsystem": "1.20.1",
+    "com.unity.mobile.android-logcat": "1.4.7",
     "com.unity.multiplayer.center": "1.0.1",
     "com.unity.ugui": "2.0.0",
     "com.unity.modules.accessibility": "1.0.0",
