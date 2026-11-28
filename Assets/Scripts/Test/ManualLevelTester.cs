@@ -1,57 +1,102 @@
 
 using UnityEngine;
-using ForestAdventure;
+using UnityEngine.InputSystem;
 
-public class ManualLevelTester : MonoBehaviour
+namespace ForestAdventure
 {
-    private void Update()
+    public class ManualLevelTester : MonoBehaviour
     {
-        // F1：進入第二關
-        if (Input.GetKeyDown(KeyCode.F1))
+        [Header("Test Shortcuts")]
+        public bool enableTestKeys = true;
+
+        private void Update()
         {
-            if (GameManager.Instance == null)
+            if (!enableTestKeys)
                 return;
 
-            GameManager.Instance.AcceptQuest();
-            GameManager.Instance.CompleteExploration();
-
-            Debug.Log("目前關卡：" + GameManager.Instance.Phase);
-            Debug.Log("目前擊殺數：" + GameManager.Instance.Kills);
-            Debug.Log("目前寶石數：" + GameManager.Instance.Gems);
-        }
-
-        // F2：查看目前資料
-        if (Input.GetKeyDown(KeyCode.F2))
-        {
-            if (GameManager.Instance == null)
+            if (Keyboard.current == null)
                 return;
 
-            Debug.Log("目前關卡：" + GameManager.Instance.Phase);
-            Debug.Log("目前擊殺數：" + GameManager.Instance.Kills);
-            Debug.Log("目前寶石數：" + GameManager.Instance.Gems);
-            Debug.Log("累計拾取寶石：" + GameManager.Instance.GemsCollectedTotal);
+            // F1：第一關直接進入第二關
+            if (Keyboard.current.f1Key.wasPressedThisFrame)
+            {
+                SkipExploration();
+            }
+
+            // F2：印出目前遊戲狀態
+            if (Keyboard.current.f2Key.wasPressedThisFrame)
+            {
+                PrintStatus();
+            }
+
+            // F3：模擬完成第二關條件
+            if (Keyboard.current.f3Key.wasPressedThisFrame)
+            {
+                CompleteHuntingTest();
+            }
         }
 
-        // F3：模擬擊敗 30 隻動物並拾取 30 顆寶石
-        if (Input.GetKeyDown(KeyCode.F3))
+        private void SkipExploration()
         {
             GameManager gm = GameManager.Instance;
 
-            if (gm == null || gm.Phase != GamePhase.Hunting)
+            if (gm == null)
+                return;
+
+            if (gm.Phase != GamePhase.Explore)
+                return;
+
+            gm.AcceptQuest();
+            gm.CompleteExploration();
+
+            Debug.Log(
+                "[ManualTester] F1：進入第二關 Hunting"
+            );
+        }
+
+        private void PrintStatus()
+        {
+            GameManager gm = GameManager.Instance;
+
+            if (gm == null)
+                return;
+
+            Debug.Log(
+                "[ManualTester] Phase: " + gm.Phase +
+                " | Kills: " + gm.Kills +
+                " | Gems: " + gm.Gems +
+                " | GemsCollectedTotal: " +
+                gm.GemsCollectedTotal +
+                " | TimeLeft: " +
+                gm.TimeLeft.ToString("0.0") +
+                " | SpecialGunUnlocked: " +
+                gm.SpecialGunUnlocked
+            );
+        }
+
+        private void CompleteHuntingTest()
+        {
+            GameManager gm = GameManager.Instance;
+
+            if (gm == null)
+                return;
+
+            if (gm.Phase != GamePhase.Hunting)
             {
-                Debug.LogWarning("請先進入 Hunting 才能測試！");
+                Debug.LogWarning(
+                    "[ManualTester] 請先進入 Hunting"
+                );
                 return;
             }
 
-            // 補足所需擊殺數
             while (gm.Kills < gm.requiredKills)
             {
                 gm.RegisterKill();
             }
 
-            // 補足所需寶石數
             int missingGems =
-                gm.requiredCollectedGems - gm.GemsCollectedTotal;
+                gm.requiredCollectedGems -
+                gm.GemsCollectedTotal;
 
             if (missingGems > 0)
             {
@@ -59,9 +104,10 @@ public class ManualLevelTester : MonoBehaviour
             }
 
             Debug.Log(
-                "[測試達標] Kills = " + gm.Kills +
-                " / Gems = " + gm.GemsCollectedTotal
+                "[ManualTester] F3：已模擬完成狩獵條件"
             );
+
+            PrintStatus();
         }
     }
 }

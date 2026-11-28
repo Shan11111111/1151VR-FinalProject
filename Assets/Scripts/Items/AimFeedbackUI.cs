@@ -1,13 +1,14 @@
 
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace ForestAdventure
 {
     public enum CrosshairMode
     {
-        Full,       // 完整輔助
-        Simple,     // 簡潔小點
-        Off         // 隱藏準心
+        Full,
+        Simple,
+        Off
     }
 
     public class AimFeedbackUI : MonoBehaviour
@@ -25,7 +26,10 @@ namespace ForestAdventure
         public bool showDistance = true;
 
         [Header("Keyboard Shortcut")]
-        public KeyCode toggleCrosshairKey = KeyCode.C;
+        public Key toggleCrosshairKey = Key.C;
+
+        [Header("Gamepad Shortcut")]
+        public bool enableGamepadShortcut = true;
 
         [Header("Visibility")]
         public bool showWhenPaused = false;
@@ -54,22 +58,43 @@ namespace ForestAdventure
             combat = GetComponent<PlayerCombat>();
 
             if (aimCamera == null)
-            {
-                Camera cam = GetComponentInChildren<Camera>();
+                aimCamera = GetComponentInChildren<Camera>();
+        }
 
-                if (cam != null)
-                    aimCamera = cam;
-            }
+        private void Start()
+        {
+            if (combat == null)
+                combat = GetComponent<PlayerCombat>();
+
+            if (aimCamera == null)
+                aimCamera = GetComponentInChildren<Camera>();
         }
 
         private void Update()
         {
-            // 開始畫面與暫停時不接受準心快捷鍵
-            if (Time.timeScale == 0f)
+            if (Time.timeScale <= 0f)
                 return;
 
-            // C 鍵：循環切換準心模式
-            if (Input.GetKeyDown(toggleCrosshairKey))
+            bool keyboardToggle = false;
+            bool gamepadToggle = false;
+
+            if (Keyboard.current != null &&
+                toggleCrosshairKey != Key.None)
+            {
+                keyboardToggle =
+                    Keyboard.current[toggleCrosshairKey]
+                        .wasPressedThisFrame;
+            }
+
+            if (enableGamepadShortcut &&
+                Gamepad.current != null)
+            {
+                gamepadToggle =
+                    Gamepad.current.leftStickButton
+                        .wasPressedThisFrame;
+            }
+
+            if (keyboardToggle || gamepadToggle)
             {
                 int nextMode = ((int)crosshairMode + 1) % 3;
                 SetCrosshairMode(nextMode);
@@ -96,7 +121,10 @@ namespace ForestAdventure
                 new Vector3(0.5f, 0.5f, 0f)
             );
 
-            if (!Physics.Raycast(ray, out RaycastHit hit, senseRange))
+            if (!Physics.Raycast(
+                    ray,
+                    out RaycastHit hit,
+                    senseRange))
             {
                 currentAimState = AimState.None;
                 currentDistance = 0f;
@@ -174,9 +202,25 @@ namespace ForestAdventure
 
         private void UpdateAttackFeedback()
         {
-            bool attackPressed =
-                Input.GetMouseButtonDown(0) ||
-                Input.GetKeyDown(KeyCode.Space);
+            bool attackPressed = false;
+
+            if (Mouse.current != null)
+            {
+                attackPressed |=
+                    Mouse.current.leftButton.wasPressedThisFrame;
+            }
+
+            if (Keyboard.current != null)
+            {
+                attackPressed |=
+                    Keyboard.current.spaceKey.wasPressedThisFrame;
+            }
+
+            if (Gamepad.current != null)
+            {
+                attackPressed |=
+                    Gamepad.current.rightTrigger.wasPressedThisFrame;
+            }
 
             if (!attackPressed)
                 return;
@@ -211,7 +255,6 @@ namespace ForestAdventure
             return combat.meleeRange;
         }
 
-        // 支援未來 UI Dropdown 切換
         public void SetCrosshairMode(int mode)
         {
             if (mode < 0 || mode > 2)
@@ -229,7 +272,10 @@ namespace ForestAdventure
             if (crosshairMode == CrosshairMode.Off)
                 return;
 
-            if (!showWhenPaused && Time.timeScale == 0f)
+            if (!showWhenPaused && Time.timeScale <= 0f)
+                return;
+
+            if (combat != null && !combat.enabled)
                 return;
 
             DrawCrosshair();
@@ -293,11 +339,7 @@ namespace ForestAdventure
                 0.85f
             );
 
-            GUI.Box(
-                new Rect(x, y, w, h),
-                statusText,
-                style
-            );
+            GUI.Box(new Rect(x, y, w, h), statusText, style);
 
             GUI.color = oldColor;
         }
@@ -319,11 +361,7 @@ namespace ForestAdventure
             float x = (Screen.width - w) * 0.5f;
             float y = Screen.height * 0.78f;
 
-            GUI.Label(
-                new Rect(x, y, w, h),
-                actionText,
-                style
-            );
+            GUI.Label(new Rect(x, y, w, h), actionText, style);
         }
     }
 }

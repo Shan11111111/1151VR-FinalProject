@@ -2,325 +2,431 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using TMPro;
-using ForestAdventure;
 
-public class GameUIController : MonoBehaviour
+namespace ForestAdventure
 {
-    [Header("Panels")]
-    public GameObject startPanel;
-    public GameObject hudPanel;
-    public GameObject pausePanel;
-    public GameObject resultPanel;
-
-    [Header("Buttons")]
-    public Button startButton;
-    public Button pauseButton;
-    public Button resumeButton;
-    public Button restartButton;
-
-    [Header("HUD Text")]
-    public TMP_Text timerText;
-    public TMP_Text phaseText;
-    public TMP_Text killsText;
-    public TMP_Text gemsText;
-
-    [Header("Result Text")]
-    public TMP_Text resultTitle;
-    public TMP_Text resultStats;
-
-    [Header("Player")]
-    public PlayerController playerController;
-    public PlayerCombat playerCombat;
-
-    [Header("Audio")]
-    public AudioSource sfxSource;
-    public AudioSource musicSource;
-    public AudioClip backgroundMusic;
-    public AudioClip clickSound;
-    public AudioClip startSound;
-    public AudioClip pauseSound;
-    public AudioClip winSound;
-    public AudioClip loseSound;
-
-    private GameManager gm;
-    private bool started;
-    private bool paused;
-    private bool finished;
-
-    private Color normalTimeColor = Color.white;
-    private Color warningTimeColor = Color.red;
-
-    private void Awake()
+    public class GameUIController : MonoBehaviour
     {
-        // 進入場景先停止遊戲時間
-        Time.timeScale = 0f;
-    }
+        [Header("Panels")]
+        public GameObject startPanel;
+        public GameObject hudPanel;
+        public GameObject pausePanel;
+        public GameObject resultPanel;
 
-    private void Start()
-    {
-        gm = GameManager.Instance;
+        [Header("Buttons")]
+        public Button startButton;
+        public Button pauseButton;
+        public Button resumeButton;
+        public Button restartButton;
 
-        if (gm == null)
+        [Header("HUD Text")]
+        public TMP_Text timerText;
+        public TMP_Text phaseText;
+        public TMP_Text killsText;
+        public TMP_Text gemsText;
+
+        [Header("Result Text")]
+        public TMP_Text resultTitle;
+        public TMP_Text resultStats;
+
+        [Header("Player")]
+        public PlayerController playerController;
+        public PlayerCombat playerCombat;
+
+        [Header("Audio")]
+        public AudioSource sfxSource;
+        public AudioSource musicSource;
+
+        public AudioClip backgroundMusic;
+        public AudioClip clickSound;
+        public AudioClip startSound;
+        public AudioClip pauseSound;
+        public AudioClip winSound;
+        public AudioClip loseSound;
+
+        private GameManager gm;
+
+        private bool gameStarted;
+        private bool isPaused;
+        private bool gameEnded;
+
+        private void Awake()
         {
-            Debug.LogError(
-                "[GameUI] 找不到 GameManager！");
-            return;
+            Time.timeScale = 0f;
+
+            if (startPanel != null)
+                startPanel.SetActive(true);
+
+            if (hudPanel != null)
+                hudPanel.SetActive(false);
+
+            if (pausePanel != null)
+                pausePanel.SetActive(false);
+
+            if (resultPanel != null)
+                resultPanel.SetActive(false);
         }
 
-        gm.PhaseChanged += OnPhaseChanged;
-
-        // 自動連接按鈕事件
-        if (startButton != null)
-            startButton.onClick.AddListener(StartGame);
-
-        if (pauseButton != null)
-            pauseButton.onClick.AddListener(PauseGame);
-
-        if (resumeButton != null)
-            resumeButton.onClick.AddListener(ResumeGame);
-
-        if (restartButton != null)
-            restartButton.onClick.AddListener(RestartGame);
-
-        if (playerController != null)
-            playerController.enabled = false;
-
-        if (playerCombat != null)
-            playerCombat.enabled = false;
-
-        ShowPanels(true, false, false, false);
-
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
-        if (musicSource != null &&
-            backgroundMusic != null)
+        private void Start()
         {
-            musicSource.clip = backgroundMusic;
-            musicSource.loop = true;
-            musicSource.Play();
-        }
+            gm = GameManager.Instance;
 
-        UpdateHUD();
-    }
+            if (playerController == null)
+                playerController =
+                    FindFirstObjectByType<PlayerController>();
 
-    private void Update()
-    {
-        if (gm == null) return;
+            if (playerCombat == null)
+                playerCombat =
+                    FindFirstObjectByType<PlayerCombat>();
 
-        if (started && !finished &&
-            Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (paused)
-                ResumeGame();
-            else
-                PauseGame();
-        }
+            if (gm != null)
+                gm.PhaseChanged += OnPhaseChanged;
 
-        UpdateHUD();
-    }
+            if (startButton != null)
+                startButton.onClick.AddListener(StartGame);
 
-    private void UpdateHUD()
-    {
-        if (gm == null) return;
+            if (pauseButton != null)
+                pauseButton.onClick.AddListener(PauseGame);
 
-        int seconds = Mathf.CeilToInt(gm.TimeLeft);
-        int minutes = seconds / 60;
-        int remainder = seconds % 60;
+            if (resumeButton != null)
+                resumeButton.onClick.AddListener(ResumeGame);
 
-        if (timerText != null)
-        {
-            timerText.text =
-                $"{minutes:00}:{remainder:00}";
+            if (restartButton != null)
+                restartButton.onClick.AddListener(RestartGame);
 
-            timerText.color =
-                gm.TimeLeft <= 10f
-                ? warningTimeColor
-                : normalTimeColor;
-        }
+            SetPlayerControls(false);
+            SetCursorVisible(true);
 
-        if (phaseText != null)
-        {
-            switch (gm.Phase)
+            if (musicSource != null && backgroundMusic != null)
             {
-                case GamePhase.Explore:
-                    phaseText.text = "第一關：森林探索";
-                    break;
-                case GamePhase.Hunting:
-                    phaseText.text = "第二關：動物狩獵";
-                    break;
-                case GamePhase.Boss:
-                    phaseText.text = "第三關：熊 Boss";
-                    break;
-                case GamePhase.Won:
-                    phaseText.text = "挑戰成功";
-                    break;
-                case GamePhase.Lost:
-                    phaseText.text = "挑戰失敗";
-                    break;
+                musicSource.clip = backgroundMusic;
+                musicSource.loop = true;
+                musicSource.Play();
+            }
+
+            SelectButton(startButton);
+
+            UpdateHUD();
+        }
+
+        private void Update()
+        {
+            bool keyboardPause =
+                Keyboard.current != null &&
+                Keyboard.current.escapeKey.wasPressedThisFrame;
+
+            bool gamepadPause =
+                Gamepad.current != null &&
+                Gamepad.current.startButton.wasPressedThisFrame;
+
+            bool confirm =
+                Gamepad.current != null &&
+                Gamepad.current.buttonSouth.wasPressedThisFrame;
+
+            if (!gameStarted)
+            {
+                // 開始畫面可用手把 A 開始
+                if (confirm)
+                    StartGame();
+
+                return;
+            }
+
+            if (gameEnded)
+                return;
+
+            // ESC / 手把 Start 暫停與繼續
+            if (keyboardPause || gamepadPause)
+            {
+                if (isPaused)
+                    ResumeGame();
+                else
+                    PauseGame();
+            }
+
+            // 暫停時先不處理全域 A 鍵，
+            // 交由 UI EventSystem 控制目前選取的按鈕。
+
+            UpdateHUD();
+        }
+
+        public void StartGame()
+        {
+            if (gameStarted)
+                return;
+
+            gameStarted = true;
+            isPaused = false;
+            gameEnded = false;
+
+            Time.timeScale = 1f;
+
+            if (startPanel != null)
+                startPanel.SetActive(false);
+
+            if (hudPanel != null)
+                hudPanel.SetActive(true);
+
+            if (pausePanel != null)
+                pausePanel.SetActive(false);
+
+            if (resultPanel != null)
+                resultPanel.SetActive(false);
+
+            SetPlayerControls(true);
+            SetCursorVisible(false);
+
+            PlaySound(startSound);
+
+            UpdateHUD();
+
+            Debug.Log("[GameUI] 遊戲開始");
+        }
+
+        public void PauseGame()
+        {
+            if (!gameStarted || gameEnded || isPaused)
+                return;
+
+            isPaused = true;
+
+            Time.timeScale = 0f;
+
+            if (pausePanel != null)
+                pausePanel.SetActive(true);
+
+            SetPlayerControls(false);
+            SetCursorVisible(true);
+
+            SelectButton(resumeButton);
+            PlaySound(pauseSound);
+
+            Debug.Log("[GameUI] 遊戲暫停");
+        }
+
+        public void ResumeGame()
+        {
+            if (!gameStarted || gameEnded || !isPaused)
+                return;
+
+            isPaused = false;
+
+            Time.timeScale = 1f;
+
+            if (pausePanel != null)
+                pausePanel.SetActive(false);
+
+            SetPlayerControls(true);
+            SetCursorVisible(false);
+
+            PlaySound(clickSound);
+
+            Debug.Log("[GameUI] 繼續遊戲");
+        }
+
+        public void RestartGame()
+        {
+            Debug.Log("[GameUI] 重新開始");
+
+            Time.timeScale = 1f;
+
+            Scene currentScene = SceneManager.GetActiveScene();
+
+            SceneManager.LoadScene(currentScene.name);
+        }
+
+        private void OnPhaseChanged(GamePhase newPhase)
+        {
+            UpdateHUD();
+
+            if (newPhase == GamePhase.Won ||
+                newPhase == GamePhase.Lost)
+            {
+                ShowResult(newPhase);
             }
         }
 
-        if (killsText != null)
-            killsText.text =
-                $"擊殺：{gm.Kills}/{gm.requiredKills}";
-
-        if (gemsText != null)
-            gemsText.text =
-                $"寶石：{gm.GemsCollectedTotal}/" +
-                gm.requiredCollectedGems;
-    }
-
-    public void StartGame()
-    {
-        if (gm == null || started) return;
-
-        started = true;
-        paused = false;
-        finished = false;
-
-        Time.timeScale = 1f;
-
-        SetPlayerControl(true);
-        ShowPanels(false, true, false, false);
-
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
-        PlaySound(startSound);
-
-        Debug.Log("[GameUI] 遊戲開始");
-    }
-
-    public void PauseGame()
-    {
-        if (!started || paused || finished)
-            return;
-
-        paused = true;
-        Time.timeScale = 0f;
-
-        SetPlayerControl(false);
-        ShowPanels(false, false, true, false);
-
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
-        PlaySound(pauseSound);
-    }
-
-    public void ResumeGame()
-    {
-        if (!paused || finished) return;
-
-        paused = false;
-        Time.timeScale = 1f;
-
-        SetPlayerControl(true);
-        ShowPanels(false, true, false, false);
-
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
-        PlaySound(clickSound);
-    }
-
-    public void RestartGame()
-    {
-        Time.timeScale = 1f;
-
-        if (gm != null)
-            gm.ResetRun();
-
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().name
-        );
-    }
-
-    private void OnPhaseChanged(GamePhase phase)
-    {
-        if (phase == GamePhase.Won)
-            ShowResult(true);
-
-        else if (phase == GamePhase.Lost)
-            ShowResult(false);
-    }
-
-    private void ShowResult(bool won)
-    {
-        finished = true;
-        paused = false;
-
-        Time.timeScale = 0f;
-        SetPlayerControl(false);
-
-        ShowPanels(false, false, false, true);
-
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
-        if (resultTitle != null)
-            resultTitle.text =
-                won ? "挑戰成功！" : "挑戰失敗！";
-
-        if (resultStats != null)
+        private void ShowResult(GamePhase phase)
         {
-            resultStats.text =
-                $"擊敗動物：{gm.Kills}\n" +
-                $"收集寶石：{gm.GemsCollectedTotal}\n" +
-                $"最終關卡：{gm.LastPlayablePhase}";
+            if (gameEnded)
+                return;
+
+            gameEnded = true;
+            isPaused = false;
+
+            Time.timeScale = 0f;
+
+            SetPlayerControls(false);
+            SetCursorVisible(true);
+
+            if (startPanel != null)
+                startPanel.SetActive(false);
+
+            if (pausePanel != null)
+                pausePanel.SetActive(false);
+
+            if (hudPanel != null)
+                hudPanel.SetActive(false);
+
+            if (resultPanel != null)
+                resultPanel.SetActive(true);
+
+            bool won = phase == GamePhase.Won;
+
+            if (resultTitle != null)
+            {
+                resultTitle.text = won
+                    ? "冒險成功！"
+                    : "挑戰失敗";
+            }
+
+            if (resultStats != null && gm != null)
+            {
+                resultStats.text =
+                    "擊敗動物：" + gm.Kills + " / " +
+                    gm.requiredKills + "\n" +
+                    "收集寶石：" + gm.GemsCollectedTotal +
+                    " / " + gm.requiredCollectedGems;
+            }
+
+            if (musicSource != null)
+                musicSource.Stop();
+
+            PlaySound(won ? winSound : loseSound);
+
+            // 結算畫面的重新開始按鈕
+            // 可以在 Inspector 指定 On Click -> RestartGame()
+            if (resultPanel != null)
+            {
+                Button[] buttons =
+                    resultPanel.GetComponentsInChildren<Button>(true);
+
+                if (buttons.Length > 0)
+                    SelectButton(buttons[0]);
+            }
+
+            Debug.Log(
+                won ? "[GameUI] 遊戲勝利" : "[GameUI] 遊戲失敗"
+            );
         }
 
-        if (musicSource != null)
-            musicSource.Stop();
+        private void UpdateHUD()
+        {
+            if (gm == null)
+                return;
 
-        PlaySound(won ? winSound : loseSound);
+            int totalSeconds =
+                Mathf.CeilToInt(Mathf.Max(0f, gm.TimeLeft));
 
-        Debug.Log(
-            won ? "[GameUI] WIN" : "[GameUI] LOST"
-        );
-    }
+            int minutes = totalSeconds / 60;
+            int seconds = totalSeconds % 60;
 
-    private void SetPlayerControl(bool enabled)
-    {
-        if (playerController != null)
-            playerController.enabled = enabled;
+            if (timerText != null)
+                timerText.text =
+                    $"{minutes:00}:{seconds:00}";
 
-        if (playerCombat != null)
-            playerCombat.enabled = enabled;
-    }
+            if (phaseText != null)
+            {
+                switch (gm.Phase)
+                {
+                    case GamePhase.Explore:
+                        phaseText.text = "第一關｜森林探索";
+                        break;
 
-    private void ShowPanels(
-        bool showStart,
-        bool showHUD,
-        bool showPause,
-        bool showResult)
-    {
-        if (startPanel != null)
-            startPanel.SetActive(showStart);
+                    case GamePhase.Hunting:
+                        phaseText.text = "第二關｜森林狩獵";
+                        break;
 
-        if (hudPanel != null)
-            hudPanel.SetActive(showHUD);
+                    case GamePhase.Boss:
+                        phaseText.text = "第三關｜熊王挑戰";
+                        break;
 
-        if (pausePanel != null)
-            pausePanel.SetActive(showPause);
+                    case GamePhase.Won:
+                        phaseText.text = "冒險成功";
+                        break;
 
-        if (resultPanel != null)
-            resultPanel.SetActive(showResult);
-    }
+                    case GamePhase.Lost:
+                        phaseText.text = "挑戰失敗";
+                        break;
+                }
+            }
 
-    private void PlaySound(AudioClip clip)
-    {
-        if (sfxSource != null && clip != null)
+            if (killsText != null)
+            {
+                killsText.text =
+                    "擊殺：" + gm.Kills +
+                    "/" + gm.requiredKills;
+            }
+
+            if (gemsText != null)
+            {
+                gemsText.text =
+                    "寶石：" + gm.GemsCollectedTotal +
+                    "/" + gm.requiredCollectedGems;
+            }
+        }
+
+        private void SetPlayerControls(bool enabled)
+        {
+            if (playerController != null)
+            {
+                playerController.enabled = true;
+                playerController.SetLocked(!enabled);
+            }
+
+            if (playerCombat != null)
+                playerCombat.enabled = enabled;
+        }
+
+        private void SetCursorVisible(bool visible)
+        {
+            Cursor.visible = visible;
+
+            Cursor.lockState = visible
+                ? CursorLockMode.None
+                : CursorLockMode.Locked;
+        }
+
+        private void SelectButton(Button button)
+        {
+            if (EventSystem.current == null || button == null)
+                return;
+
+            EventSystem.current.SetSelectedGameObject(
+                button.gameObject
+            );
+        }
+
+        private void PlaySound(AudioClip clip)
+        {
+            if (sfxSource == null || clip == null)
+                return;
+
             sfxSource.PlayOneShot(clip);
-    }
+        }
 
-    private void OnDestroy()
-    {
-        if (gm != null)
-            gm.PhaseChanged -= OnPhaseChanged;
+        private void OnDestroy()
+        {
+            if (gm != null)
+                gm.PhaseChanged -= OnPhaseChanged;
 
-        Time.timeScale = 1f;
+            if (startButton != null)
+                startButton.onClick.RemoveListener(StartGame);
+
+            if (pauseButton != null)
+                pauseButton.onClick.RemoveListener(PauseGame);
+
+            if (resumeButton != null)
+                resumeButton.onClick.RemoveListener(ResumeGame);
+
+            if (restartButton != null)
+                restartButton.onClick.RemoveListener(RestartGame);
+
+            Time.timeScale = 1f;
+        }
     }
 }
