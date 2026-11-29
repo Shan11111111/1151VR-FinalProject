@@ -33,6 +33,13 @@ namespace ForestAdventure
         public float meleeRange = 2.6f;
         public float attackCooldown = 0.35f;
 
+        [Header("Interaction Settings")]
+        [Min(0.5f)]
+        public float interactRange = 4f;
+
+        [Min(0f)]
+        public float interactionHintRange = 8f;
+
         private float nextAttack;
         private PlayerController movement;
 
@@ -74,44 +81,52 @@ namespace ForestAdventure
 
 #if ENABLE_INPUT_SYSTEM
 
-            // 電腦：滑鼠
             if (Mouse.current != null)
             {
-                attack |= Mouse.current.leftButton.wasPressedThisFrame;
+                attack |= Mouse.current.leftButton
+                    .wasPressedThisFrame;
             }
 
-            // 電腦：鍵盤
             if (Keyboard.current != null)
             {
                 Keyboard keyboard = Keyboard.current;
 
-                attack |= keyboard.spaceKey.wasPressedThisFrame;
-                interact |= keyboard.eKey.wasPressedThisFrame;
-                swap |= keyboard.qKey.wasPressedThisFrame;
-                reload |= keyboard.rKey.wasPressedThisFrame;
+                attack |= keyboard.spaceKey
+                    .wasPressedThisFrame;
+
+                interact |= keyboard.eKey
+                    .wasPressedThisFrame;
+
+                swap |= keyboard.qKey
+                    .wasPressedThisFrame;
+
+                reload |= keyboard.rKey
+                    .wasPressedThisFrame;
             }
 
-            // P201BK 藍牙手把（目前 Windows 辨識為 Xbox Controller）
             if (Gamepad.current != null)
             {
                 Gamepad pad = Gamepad.current;
 
-                // RT：射擊或拳擊
-                attack |= pad.rightTrigger.wasPressedThisFrame;
+                // R2：攻擊
+                attack |= pad.rightTrigger
+                    .wasPressedThisFrame;
 
-                // A / Cross：拾取與互動
-                interact |= pad.buttonSouth.wasPressedThisFrame;
+                // ×：互動
+                interact |= pad.buttonSouth
+                    .wasPressedThisFrame;
 
-                // Y / Triangle：切換武器
-                swap |= pad.buttonNorth.wasPressedThisFrame;
+                // △：切換武器
+                swap |= pad.buttonNorth
+                    .wasPressedThisFrame;
 
-                // X / Square：裝填子彈
-                reload |= pad.buttonWest.wasPressedThisFrame;
+                // □：裝填
+                reload |= pad.buttonWest
+                    .wasPressedThisFrame;
             }
 
 #else
 
-            // 舊版 Input Manager 的鍵盤滑鼠操作
             attack =
                 Input.GetMouseButtonDown(0) ||
                 Input.GetKeyDown(KeyCode.Space);
@@ -138,7 +153,6 @@ namespace ForestAdventure
             }
         }
 
-        // 解鎖特殊武器
         public void UnlockSpecialGun()
         {
             specialGunUnlocked = true;
@@ -147,7 +161,6 @@ namespace ForestAdventure
             specialGunEquipped = true;
         }
 
-        // 切換武器
         public void SwitchWeapon()
         {
             if (!hasGun)
@@ -175,13 +188,11 @@ namespace ForestAdventure
             }
         }
 
-        // 增加備用子彈
         public void AddReserveAmmo(int amount)
         {
             reserveAmmo += Mathf.Max(0, amount);
         }
 
-        // 拾取普通槍
         public void EquipGun()
         {
             hasGun = true;
@@ -189,7 +200,6 @@ namespace ForestAdventure
             specialGunEquipped = false;
         }
 
-        // 裝填子彈
         private void Reload()
         {
             if (!hasGun || reserveAmmo <= 0)
@@ -202,7 +212,6 @@ namespace ForestAdventure
             reserveAmmo -= added;
         }
 
-        // 攻擊
         private void Attack()
         {
             if (aimCamera == null)
@@ -223,92 +232,165 @@ namespace ForestAdventure
                 if (AudioManager.Instance != null)
                     AudioManager.Instance.Shoot();
             }
-
-            if (!gun && AudioManager.Instance != null)
-                AudioManager.Instance.Punch();
+            else
+            {
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.Punch();
+            }
 
             float range = gun ? shootRange : meleeRange;
 
-            RaycastHit hit;
-
             if (!Physics.Raycast(
-                    aimCamera.transform.position,
-                    aimCamera.transform.forward,
-                    out hit,
-                    range,
-                    ~0,
-                    QueryTriggerInteraction.Ignore))
+                aimCamera.transform.position,
+                aimCamera.transform.forward,
+                out RaycastHit hit,
+                range,
+                ~0,
+                QueryTriggerInteraction.Ignore))
+            {
                 return;
+            }
 
             EnemyHealth enemy =
                 hit.collider.GetComponentInParent<EnemyHealth>();
 
-            if (enemy != null)
+            if (enemy == null)
+                return;
+
+            if (enemy.GetComponent<BossController>() != null &&
+                !specialGunEquipped)
             {
-                // 熊王只能使用特殊槍攻擊
-                if (enemy.GetComponent<BossController>() != null &&
-                    !specialGunEquipped)
-                    return;
-
-                int damage = gun
-                    ? (specialGunEquipped ? specialGunDamage : gunDamage)
-                    : punchDamage;
-
-                enemy.TakeDamage(damage);
+                return;
             }
+
+            int damage = gun
+                ? (specialGunEquipped
+                    ? specialGunDamage
+                    : gunDamage)
+                : punchDamage;
+
+            enemy.TakeDamage(damage);
         }
 
-        // 拾取、NPC 對話、祭壇與傳送門互動
+        // 共用的互動目標偵測
+        public bool TryGetInteractionTarget(
+            out Component target,
+            out float distance,
+            float maxDistance)
+        {
+            target = null;
+            distance = 0f;
+
+            if (aimCamera == null)
+                return false;
+
+            Ray ray = new Ray(
+                aimCamera.transform.position,
+                aimCamera.transform.forward
+            );
+
+            RaycastHit[] hits = Physics.RaycastAll(
+                ray,
+                maxDistance,
+                ~0,
+                QueryTriggerInteraction.Collide
+            );
+
+            System.Array.Sort(
+                hits,
+                (a, b) => a.distance.CompareTo(b.distance)
+            );
+
+            foreach (RaycastHit hit in hits)
+            {
+                Collider col = hit.collider;
+
+                if (col == null)
+                    continue;
+
+                // 忽略玩家自己的碰撞體
+                if (col.transform == transform ||
+                    col.transform.IsChildOf(transform))
+                    continue;
+
+                Component found = null;
+
+                PickupItem pickup =
+                    col.GetComponentInParent<PickupItem>();
+
+                ForestGuardianNPC npc =
+                    col.GetComponentInParent<ForestGuardianNPC>();
+
+                WeaponUnlockAltar altar =
+                    col.GetComponentInParent<WeaponUnlockAltar>();
+
+                BossPortal portal =
+                    col.GetComponentInParent<BossPortal>();
+
+                if (pickup != null)
+                    found = pickup;
+                else if (npc != null)
+                    found = npc;
+                else if (altar != null)
+                    found = altar;
+                else if (portal != null)
+                    found = portal;
+
+                if (found != null)
+                {
+                    target = found;
+                    distance = hit.distance;
+                    return true;
+                }
+
+                // 非互動用途的 Trigger 不阻擋
+                if (col.isTrigger)
+                    continue;
+
+                // 實體牆壁或其他物件會遮擋視線
+                return false;
+            }
+
+            return false;
+        }
+
+        // NPC、道具、祭壇及 Boss 傳送門
         private void Interact()
         {
-            if (aimCamera == null)
+            if (!TryGetInteractionTarget(
+                out Component target,
+                out float distance,
+                interactRange))
+            {
+                Debug.Log(
+                    "[PlayerCombat] 視線內沒有可互動目標"
+                );
                 return;
+            }
 
-            RaycastHit hit;
-
-            if (!Physics.Raycast(
-                    aimCamera.transform.position,
-                    aimCamera.transform.forward,
-                    out hit,
-                    4f,
-                    ~0,
-                    QueryTriggerInteraction.Ignore))
-                return;
-
-            PickupItem pickup =
-                hit.collider.GetComponentInParent<PickupItem>();
-
-            if (pickup != null)
+            if (target is PickupItem pickup)
             {
                 pickup.TryCollect(this);
-                return;
             }
-
-            ForestGuardianNPC npc =
-                hit.collider.GetComponentInParent<ForestGuardianNPC>();
-
-            if (npc != null)
+            else if (target is ForestGuardianNPC npc)
             {
                 npc.Interact();
-                return;
             }
-
-            WeaponUnlockAltar altar =
-                hit.collider.GetComponentInParent<WeaponUnlockAltar>();
-
-            if (altar != null)
+            else if (target is WeaponUnlockAltar altar)
             {
                 altar.TryUse();
-                return;
             }
-
-            BossPortal portal =
-                hit.collider.GetComponentInParent<BossPortal>();
-
-            if (portal != null)
+            else if (target is BossPortal portal)
             {
                 portal.TryEnter();
             }
+
+            Debug.Log(
+                "[PlayerCombat] 互動目標：" +
+                target.name +
+                "，距離：" +
+                distance.ToString("0.0")
+            );
         }
     }
 }

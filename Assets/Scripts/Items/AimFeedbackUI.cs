@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 namespace ForestAdventure
 {
@@ -17,12 +18,19 @@ namespace ForestAdventure
         public Camera aimCamera;
         public PlayerCombat combat;
 
+        [Header("VR UI")]
+        public bool vrMode = true;
+        public TMP_Text vrInteractionText;
+
         [Header("Detection")]
         public float senseRange = 80f;
         public float pickupRange = 3f;
+        public float interactRange = 3f;
 
         [Header("Crosshair Settings")]
-        public CrosshairMode crosshairMode = CrosshairMode.Simple;
+        public CrosshairMode crosshairMode =
+            CrosshairMode.Full;
+
         public bool showDistance = true;
 
         [Header("Keyboard Shortcut")]
@@ -34,23 +42,21 @@ namespace ForestAdventure
         [Header("Visibility")]
         public bool showWhenPaused = false;
 
-        private string statusText = "未瞄準目標";
-        private Color statusColor = Color.gray;
+        private string statusText = "";
+        private Color statusColor = Color.white;
 
         private string actionText = "";
         private float actionTimer = 0f;
 
         private AimState currentAimState = AimState.None;
-        private float currentDistance = 0f;
 
         private enum AimState
         {
             None,
             EnemyInRange,
             EnemyTooFar,
-            PickupInRange,
-            PickupTooFar,
-            Other
+            InteractionInRange,
+            InteractionTooFar
         }
 
         private void Reset()
@@ -61,7 +67,7 @@ namespace ForestAdventure
                 aimCamera = GetComponentInChildren<Camera>();
         }
 
-        private void Start()
+        private void Awake()
         {
             if (combat == null)
                 combat = GetComponent<PlayerCombat>();
@@ -70,14 +76,35 @@ namespace ForestAdventure
                 aimCamera = GetComponentInChildren<Camera>();
         }
 
+        private void Start()
+        {
+            ClearStatus();
+            UpdateVRText();
+        }
+
+        private void OnDisable()
+        {
+            if (vrInteractionText != null)
+                vrInteractionText.enabled = false;
+        }
+
         private void Update()
         {
             if (Time.timeScale <= 0f)
+            {
+                if (!showWhenPaused)
+                {
+                    ClearStatus();
+                    UpdateVRText();
+                }
+
                 return;
+            }
 
             bool keyboardToggle = false;
             bool gamepadToggle = false;
 
+            // C：切換準心模式
             if (Keyboard.current != null &&
                 toggleCrosshairKey != Key.None)
             {
@@ -86,6 +113,7 @@ namespace ForestAdventure
                         .wasPressedThisFrame;
             }
 
+            // P201BK L3：切換準心模式
             if (enableGamepadShortcut &&
                 Gamepad.current != null)
             {
@@ -96,7 +124,9 @@ namespace ForestAdventure
 
             if (keyboardToggle || gamepadToggle)
             {
-                int nextMode = ((int)crosshairMode + 1) % 3;
+                int nextMode =
+                    ((int)crosshairMode + 1) % 3;
+
                 SetCrosshairMode(nextMode);
             }
 
@@ -104,102 +134,184 @@ namespace ForestAdventure
             UpdateAttackFeedback();
 
             if (actionTimer > 0f)
+            {
                 actionTimer -= Time.deltaTime;
+
+                if (actionTimer <= 0f)
+                {
+                    actionText = "";
+                    actionTimer = 0f;
+                }
+            }
+
+            UpdateVRText();
         }
 
+        private void ClearStatus()
+        {
+            currentAimState = AimState.None;
+            statusText = "";
+            statusColor = Color.white;
+            actionText = "";
+            actionTimer = 0f;
+        }
+
+        // 更新玩家目前注視的目標
         private void UpdateAimState()
         {
+            currentAimState = AimState.None;
+            statusText = "";
+            statusColor = Color.white;
+
             if (aimCamera == null || combat == null)
+                return;
+
+            PlayerController movement =
+                GetComponent<PlayerController>();
+
+            // 開始選單或暫停期間不顯示互動提示
+            if (movement != null && movement.Locked)
+                return;
+
+            // 1. 優先偵測可互動目標
+            // 與 PlayerCombat 共用相同射線規則
+            float hintRange = Mathf.Max(
+                combat.interactionHintRange,
+                combat.interactRange
+            );
+
+            if (combat.TryGetInteractionTarget(
+                out Component target,
+                out float distance,
+                hintRange))
             {
-                currentAimState = AimState.None;
-                statusText = "請指定 Camera / PlayerCombat";
-                statusColor = Color.red;
+                ShowInteractionTarget(target, distance);
                 return;
             }
 
-            Ray ray = aimCamera.ViewportPointToRay(
-                new Vector3(0.5f, 0.5f, 0f)
+            // 2. 偵測可攻擊敵人
+            Ray ray = new Ray(
+                aimCamera.transform.position,
+                aimCamera.transform.forward
             );
 
             if (!Physics.Raycast(
-                    ray,
-                    out RaycastHit hit,
-                    senseRange))
+                ray,
+                out RaycastHit hit,
+                senseRange,
+                ~0,
+                QueryTriggerInteraction.Ignore))
             {
-                currentAimState = AimState.None;
-                currentDistance = 0f;
-                statusText = "沒對到目標";
-                statusColor = Color.gray;
                 return;
             }
 
-            currentDistance = hit.distance;
-
+            // 一般動物或 Boss
             EnemyHealth enemy =
                 hit.collider.GetComponentInParent<EnemyHealth>();
 
-            if (enemy != null)
+            if (enemy == null)
+                return;
+
+            float attackRange = GetCurrentAttackRange();
+
+            // Boss 需要特殊槍
+            BossController boss =
+                enemy.GetComponent<BossController>();
+
+            if (boss != null &&
+                !combat.specialGunEquipped)
             {
-                float attackRange = GetCurrentAttackRange();
+                currentAimState = AimState.EnemyTooFar;
+                statusText =
+                    "熊王\n需要特殊武器才能造成傷害";
 
-                if (hit.distance <= attackRange)
-                {
-                    currentAimState = AimState.EnemyInRange;
-
-                    statusText = showDistance
-                        ? $"可攻擊 距離 {hit.distance:0.0} / {attackRange:0.0}"
-                        : "可攻擊";
-
-                    statusColor = Color.green;
-                }
-                else
-                {
-                    currentAimState = AimState.EnemyTooFar;
-
-                    statusText = showDistance
-                        ? $"太遠了 距離 {hit.distance:0.0} / {attackRange:0.0}"
-                        : "太遠了";
-
-                    statusColor = new Color(1f, 0.65f, 0f);
-                }
-
+                statusColor = Color.yellow;
                 return;
             }
 
-            PickupItem pickup =
-                hit.collider.GetComponentInParent<PickupItem>();
-
-            if (pickup != null)
+            if (hit.distance <= attackRange)
             {
-                if (hit.distance <= pickupRange)
-                {
-                    currentAimState = AimState.PickupInRange;
+                currentAimState = AimState.EnemyInRange;
 
-                    statusText = showDistance
-                        ? $"可拾取：{pickup.kind} 距離 {hit.distance:0.0}"
-                        : $"可拾取：{pickup.kind}";
+                statusText = showDistance
+                    ? $"R2 攻擊\n距離 {hit.distance:0.0} m"
+                    : "R2 攻擊";
 
-                    statusColor = Color.cyan;
-                }
-                else
-                {
-                    currentAimState = AimState.PickupTooFar;
-
-                    statusText = showDistance
-                        ? $"物品太遠 距離 {hit.distance:0.0} / {pickupRange:0.0}"
-                        : "物品太遠";
-
-                    statusColor = new Color(1f, 0.65f, 0f);
-                }
-
-                return;
+                statusColor = Color.green;
             }
+            else
+            {
+                currentAimState = AimState.EnemyTooFar;
 
-            currentAimState = AimState.Other;
-            statusText = "有對到物件，但不是敵人";
-            statusColor = Color.white;
+                statusText = showDistance
+                    ? $"目標太遠\n距離 {hit.distance:0.0} m"
+                    : "目標太遠";
+
+                statusColor = Color.yellow;
+            }
         }
 
+        // NPC、道具、祭壇及傳送門
+        private void ShowInteractionTarget(
+            Component target,
+            float distance)
+        {
+            string objectName = "";
+            string action = "";
+
+            if (target is ForestGuardianNPC)
+            {
+                objectName = "森林守護者";
+                action = "對話";
+            }
+            else if (target is PickupItem pickup)
+            {
+                objectName = pickup.kind.ToString();
+                action = "拾取";
+            }
+            else if (target is WeaponUnlockAltar)
+            {
+                objectName = "武器解鎖祭壇";
+                action = "使用";
+            }
+            else if (target is BossPortal)
+            {
+                objectName = "Boss 傳送門";
+                action = "進入";
+            }
+            else
+            {
+                return;
+            }
+
+            bool inRange =
+                distance <= combat.interactRange;
+
+            if (inRange)
+            {
+                currentAimState =
+                    AimState.InteractionInRange;
+
+                statusText =
+                    objectName + "\n按 × " + action;
+
+                statusColor = Color.cyan;
+            }
+            else
+            {
+                currentAimState =
+                    AimState.InteractionTooFar;
+
+                statusText = showDistance
+                    ? objectName +
+                      $"\n請再靠近（{distance:0.0} m）"
+                    : objectName + "\n請再靠近";
+
+                statusColor = Color.yellow;
+            }
+        }
+
+        // 攻擊時的短暫反饋
         private void UpdateAttackFeedback()
         {
             bool attackPressed = false;
@@ -207,19 +319,22 @@ namespace ForestAdventure
             if (Mouse.current != null)
             {
                 attackPressed |=
-                    Mouse.current.leftButton.wasPressedThisFrame;
+                    Mouse.current.leftButton
+                        .wasPressedThisFrame;
             }
 
             if (Keyboard.current != null)
             {
                 attackPressed |=
-                    Keyboard.current.spaceKey.wasPressedThisFrame;
+                    Keyboard.current.spaceKey
+                        .wasPressedThisFrame;
             }
 
             if (Gamepad.current != null)
             {
                 attackPressed |=
-                    Gamepad.current.rightTrigger.wasPressedThisFrame;
+                    Gamepad.current.rightTrigger
+                        .wasPressedThisFrame;
             }
 
             if (!attackPressed)
@@ -228,33 +343,63 @@ namespace ForestAdventure
             switch (currentAimState)
             {
                 case AimState.EnemyInRange:
-                    actionText = "命中範圍內";
+                    actionText = "已發出攻擊";
                     break;
 
                 case AimState.EnemyTooFar:
-                    actionText = "太遠，沒打到";
-                    break;
-
-                case AimState.None:
-                    actionText = "沒打到";
+                    actionText = "目前無法造成傷害";
                     break;
 
                 default:
-                    actionText = "沒有打到敵人";
+                    actionText = "";
                     break;
             }
 
-            actionTimer = 0.8f;
+            actionTimer =
+                string.IsNullOrEmpty(actionText)
+                    ? 0f
+                    : 0.8f;
         }
 
         private float GetCurrentAttackRange()
         {
+            if (combat == null)
+                return 0f;
+
             if (combat.hasGun && combat.gunEquipped)
                 return combat.shootRange;
 
             return combat.meleeRange;
         }
 
+        // 更新 Cardboard VR 專用提示文字
+        private void UpdateVRText()
+        {
+            if (!vrMode || vrInteractionText == null)
+                return;
+
+            bool canDisplay =
+                crosshairMode != CrosshairMode.Off &&
+                !string.IsNullOrEmpty(statusText);
+
+            vrInteractionText.enabled = canDisplay;
+
+            if (!canDisplay)
+                return;
+
+            string displayText = statusText;
+
+            if (actionTimer > 0f &&
+                !string.IsNullOrEmpty(actionText))
+            {
+                displayText += "\n" + actionText;
+            }
+
+            vrInteractionText.text = displayText;
+            vrInteractionText.color = statusColor;
+        }
+
+        // Full → Simple → Off → Full
         public void SetCrosshairMode(int mode)
         {
             if (mode < 0 || mode > 2)
@@ -263,32 +408,30 @@ namespace ForestAdventure
             crosshairMode = (CrosshairMode)mode;
 
             Debug.Log(
-                "[AimFeedbackUI] 準心模式：" + crosshairMode
+                "[AimFeedbackUI] 準心模式：" +
+                crosshairMode
             );
+
+            UpdateVRText();
         }
 
+        // 桌面版顯示準心
+        // VR 模式改用 World Space TextMeshPro
         private void OnGUI()
         {
+            if (vrMode)
+                return;
+
             if (crosshairMode == CrosshairMode.Off)
                 return;
 
-            if (!showWhenPaused && Time.timeScale <= 0f)
+            if (!showWhenPaused &&
+                Time.timeScale <= 0f)
                 return;
 
             if (combat != null && !combat.enabled)
                 return;
 
-            DrawCrosshair();
-
-            if (crosshairMode == CrosshairMode.Full)
-            {
-                DrawStatusBox();
-                DrawActionText();
-            }
-        }
-
-        private void DrawCrosshair()
-        {
             float cx = Screen.width * 0.5f;
             float cy = Screen.height * 0.5f;
 
@@ -307,7 +450,8 @@ namespace ForestAdventure
                     Texture2D.whiteTexture
                 );
             }
-            else if (crosshairMode == CrosshairMode.Simple)
+            else if (crosshairMode ==
+                CrosshairMode.Simple)
             {
                 GUI.DrawTexture(
                     new Rect(cx - 3f, cy - 3f, 6f, 6f),
@@ -316,52 +460,40 @@ namespace ForestAdventure
             }
 
             GUI.color = oldColor;
-        }
 
-        private void DrawStatusBox()
-        {
-            GUIStyle style = new GUIStyle(GUI.skin.box);
-            style.alignment = TextAnchor.MiddleCenter;
-            style.fontSize = 18;
-            style.normal.textColor = Color.white;
+            if (crosshairMode == CrosshairMode.Full &&
+                !string.IsNullOrEmpty(statusText))
+            {
+                GUIStyle style =
+                    new GUIStyle(GUI.skin.box);
 
-            float w = 320f;
-            float h = 32f;
-            float x = (Screen.width - w) * 0.5f;
-            float y = Screen.height * 0.72f;
+                style.alignment =
+                    TextAnchor.MiddleCenter;
 
-            Color oldColor = GUI.color;
+                style.fontSize = 18;
+                style.wordWrap = true;
 
-            GUI.color = new Color(
-                statusColor.r,
-                statusColor.g,
-                statusColor.b,
-                0.85f
-            );
+                style.normal.textColor =
+                    Color.white;
 
-            GUI.Box(new Rect(x, y, w, h), statusText, style);
+                float width = 340f;
+                float height = 65f;
 
-            GUI.color = oldColor;
-        }
+                Rect rect = new Rect(
+                    (Screen.width - width) * 0.5f,
+                    Screen.height * 0.72f,
+                    width,
+                    height
+                );
 
-        private void DrawActionText()
-        {
-            if (actionTimer <= 0f ||
-                string.IsNullOrEmpty(actionText))
-                return;
+                GUI.color = new Color(
+                    1f, 1f, 1f, 0.9f
+                );
 
-            GUIStyle style = new GUIStyle(GUI.skin.label);
-            style.alignment = TextAnchor.MiddleCenter;
-            style.fontSize = 20;
-            style.fontStyle = FontStyle.Bold;
-            style.normal.textColor = Color.yellow;
+                GUI.Box(rect, statusText, style);
 
-            float w = 260f;
-            float h = 30f;
-            float x = (Screen.width - w) * 0.5f;
-            float y = Screen.height * 0.78f;
-
-            GUI.Label(new Rect(x, y, w, h), actionText, style);
+                GUI.color = oldColor;
+            }
         }
     }
 }
