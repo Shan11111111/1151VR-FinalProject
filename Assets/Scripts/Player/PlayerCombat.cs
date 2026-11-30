@@ -1,5 +1,6 @@
-
 using UnityEngine;
+using System.Collections;
+using TMPro;
 
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -40,6 +41,29 @@ namespace ForestAdventure
         [Min(0f)]
         public float interactionHintRange = 8f;
 
+        [Header("Interaction UI (VRCanvas / HUDPanel)")]
+        public TMP_Text interactionPrompt;
+
+        [Header("Gun VFX (Optional)")]
+        public ParticleSystem muzzleFlash;
+
+        [Header("Player Animation (Optional)")]
+        public Animator handsAnimator;
+        public string punchTrigger = "Punch";
+        public string shootTrigger = "Shoot";
+        public string reloadTrigger = "Reload";
+        public string gunEquippedBool = "GunEquipped";
+
+        [Header("Visible Swing / Recoil (Optional)")]
+        [Tooltip("A separate pivot holding the hand/weapon mesh. Keep it below the VR camera, NOT the tracked Main Camera itself.")]
+        public Transform weaponVisualPivot;
+        public float punchSwingAngle = 55f;
+        public float punchSwingDuration = 0.28f;
+        public float shootRecoilAngle = 9f;
+        public float shootRecoilDuration = 0.13f;
+
+        private Coroutine visualMotion;
+        private Quaternion visualRestRotation;
         private float nextAttack;
         private PlayerController movement;
 
@@ -59,12 +83,26 @@ namespace ForestAdventure
         {
             if (aimCamera == null)
                 aimCamera = GetComponentInChildren<Camera>();
+
+            if (weaponVisualPivot != null)
+                visualRestRotation = weaponVisualPivot.localRotation;
+
+            HideInteractionPrompt();
+            UpdateWeaponAnimationState();
+        }
+
+        private void OnDisable()
+        {
+            HideInteractionPrompt();
         }
 
         private void Update()
         {
             if (movement != null && movement.Locked)
+            {
+                HideInteractionPrompt();
                 return;
+            }
 
             GameManager gm = GameManager.Instance;
 
@@ -72,7 +110,12 @@ namespace ForestAdventure
                 (gm.Phase != GamePhase.Explore &&
                  gm.Phase != GamePhase.Hunting &&
                  gm.Phase != GamePhase.Boss))
+            {
+                HideInteractionPrompt();
                 return;
+            }
+
+            UpdateInteractionPrompt();
 
             bool attack = false;
             bool interact = false;
@@ -159,6 +202,7 @@ namespace ForestAdventure
             hasGun = true;
             gunEquipped = true;
             specialGunEquipped = true;
+            UpdateWeaponAnimationState();
         }
 
         public void SwitchWeapon()
@@ -169,6 +213,7 @@ namespace ForestAdventure
             if (!specialGunUnlocked)
             {
                 gunEquipped = !gunEquipped;
+                UpdateWeaponAnimationState();
                 return;
             }
 
@@ -186,6 +231,8 @@ namespace ForestAdventure
                 gunEquipped = false;
                 specialGunEquipped = false;
             }
+
+            UpdateWeaponAnimationState();
         }
 
         public void AddReserveAmmo(int amount)
@@ -198,6 +245,7 @@ namespace ForestAdventure
             hasGun = true;
             gunEquipped = true;
             specialGunEquipped = false;
+            UpdateWeaponAnimationState();
         }
 
         private void Reload()
@@ -210,6 +258,9 @@ namespace ForestAdventure
 
             magazine += added;
             reserveAmmo -= added;
+
+            if (added > 0)
+                TrySetAnimatorTrigger(reloadTrigger);
         }
 
         private void Attack()
@@ -229,11 +280,20 @@ namespace ForestAdventure
 
                 magazine--;
 
+                if (muzzleFlash != null)
+                    muzzleFlash.Play(true);
+
+                TrySetAnimatorTrigger(shootTrigger);
+                StartWeaponMotion(shootRecoilAngle, shootRecoilDuration);
+
                 if (AudioManager.Instance != null)
                     AudioManager.Instance.Shoot();
             }
             else
             {
+                TrySetAnimatorTrigger(punchTrigger);
+                StartWeaponMotion(punchSwingAngle, punchSwingDuration);
+
                 if (AudioManager.Instance != null)
                     AudioManager.Instance.Punch();
             }
@@ -270,6 +330,106 @@ namespace ForestAdventure
                 : punchDamage;
 
             enemy.TakeDamage(damage);
+        }
+
+        private void UpdateInteractionPrompt()
+        {
+            if (interactionPrompt == null)
+                return;
+
+            if (!TryGetInteractionTarget(
+                out Component target,
+                out float distance,
+                interactionHintRange))
+            {
+                HideInteractionPrompt();
+                return;
+            }
+
+            bool canInteract = distance <= interactRange;
+            string action = "互動";
+
+            if (target is ForestGuardianNPC)
+                action = "與森林守護者對話";
+            else if (target is PickupItem)
+                action = "拾取道具";
+            else if (target is WeaponUnlockAltar)
+                action = "使用祭壇";
+            else if (target is BossPortal)
+                action = "進入傳送門";
+
+            interactionPrompt.text = canInteract
+                ? "A | " + action
+                : "靠近目標";
+
+            if (!interactionPrompt.gameObject.activeSelf)
+                interactionPrompt.gameObject.SetActive(true);
+        }
+
+        private void HideInteractionPrompt()
+        {
+            if (interactionPrompt != null && interactionPrompt.gameObject.activeSelf)
+                interactionPrompt.gameObject.SetActive(false);
+        }
+
+        private void UpdateWeaponAnimationState()
+        {
+            if (handsAnimator == null || string.IsNullOrEmpty(gunEquippedBool))
+                return;
+
+            if (HasAnimatorParameter(gunEquippedBool, AnimatorControllerParameterType.Bool))
+                handsAnimator.SetBool(gunEquippedBool, hasGun && gunEquipped);
+        }
+
+        private void TrySetAnimatorTrigger(string parameter)
+        {
+            if (handsAnimator == null || string.IsNullOrEmpty(parameter))
+                return;
+
+            if (HasAnimatorParameter(parameter, AnimatorControllerParameterType.Trigger))
+                handsAnimator.SetTrigger(parameter);
+        }
+
+        private bool HasAnimatorParameter(string name, AnimatorControllerParameterType type)
+        {
+            foreach (AnimatorControllerParameter item in handsAnimator.parameters)
+            {
+                if (item.name == name && item.type == type)
+                    return true;
+            }
+            return false;
+        }
+
+        private void StartWeaponMotion(float angle, float duration)
+        {
+            if (weaponVisualPivot == null || duration <= 0f)
+                return;
+
+            if (visualMotion != null)
+                StopCoroutine(visualMotion);
+
+            weaponVisualPivot.localRotation = visualRestRotation;
+            visualMotion = StartCoroutine(AnimateWeaponMotion(angle, duration));
+        }
+
+        private IEnumerator AnimateWeaponMotion(float angle, float duration)
+        {
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+                // Swing forward and return. Only the VISUAL pivot rotates; XR tracking is untouched.
+                float rotation = Mathf.Sin(t * Mathf.PI) * angle;
+                weaponVisualPivot.localRotation = visualRestRotation *
+                    Quaternion.Euler(-rotation, 0f, 0f);
+                yield return null;
+            }
+
+            if (weaponVisualPivot != null)
+                weaponVisualPivot.localRotation = visualRestRotation;
+
+            visualMotion = null;
         }
 
         // 共用的互動目標偵測
