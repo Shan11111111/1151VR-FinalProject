@@ -47,6 +47,22 @@ namespace ForestAdventure
         [Header("Gun VFX (Optional)")]
         public ParticleSystem muzzleFlash;
 
+        [Header("Bullet Tracer (Optional)")]
+        [Tooltip("Line Renderer on MuzzlePoint/BulletTracer. Can be disabled in Inspector at startup.")]
+        public LineRenderer bulletTracer;
+        [Tooltip("The muzzle transform used as the visual start point.")]
+        public Transform muzzlePoint;
+        [Min(0.01f)] public float tracerDuration = 0.10f;
+
+        [Header("Visible Projectile & Impact (Optional)")]
+        [Tooltip("A visual-only prefab without Rigidbody or active Collider.")]
+        public GameObject bulletProjectilePrefab;
+        [Tooltip("Particle System prefab for impact feedback.")]
+        public ParticleSystem hitEffectPrefab;
+        [Min(1f)] public float projectileSpeed = 90f;
+        [Min(0.1f)] public float projectileMaxLifetime = 2f;
+        [Min(0.1f)] public float hitEffectLifetime = 2f;
+
         [Header("Player Animation (Optional)")]
         public Animator handsAnimator;
         public string punchTrigger = "Punch";
@@ -63,6 +79,7 @@ namespace ForestAdventure
         public float shootRecoilDuration = 0.13f;
 
         private Coroutine visualMotion;
+        private Coroutine tracerRoutine;
         private Quaternion visualRestRotation;
         private float nextAttack;
         private PlayerController movement;
@@ -88,12 +105,21 @@ namespace ForestAdventure
                 visualRestRotation = weaponVisualPivot.localRotation;
 
             HideInteractionPrompt();
+            if (bulletTracer != null)
+                bulletTracer.enabled = false;
             UpdateWeaponAnimationState();
         }
 
         private void OnDisable()
         {
             HideInteractionPrompt();
+            if (tracerRoutine != null)
+            {
+                StopCoroutine(tracerRoutine);
+                tracerRoutine = null;
+            }
+            if (bulletTracer != null)
+                bulletTracer.enabled = false;
         }
 
         private void Update()
@@ -300,16 +326,29 @@ namespace ForestAdventure
 
             float range = gun ? shootRange : meleeRange;
 
-            if (!Physics.Raycast(
+            // One Raycast drives both hit detection and the visual tracer.
+            // The ray starts at the camera so shots follow the central crosshair.
+            Ray ray = new Ray(
                 aimCamera.transform.position,
-                aimCamera.transform.forward,
+                aimCamera.transform.forward);
+            bool didHit = Physics.Raycast(
+                ray,
                 out RaycastHit hit,
                 range,
                 ~0,
-                QueryTriggerInteraction.Ignore))
+                QueryTriggerInteraction.Ignore);
+
+            if (gun)
             {
-                return;
+                Vector3 endPoint = didHit
+                    ? hit.point
+                    : ray.GetPoint(range);
+                ShowBulletTracer(endPoint);
+                SpawnVisualProjectile(endPoint, didHit, didHit ? hit.normal : Vector3.up);
             }
+
+            if (!didHit)
+                return;
 
             EnemyHealth enemy =
                 hit.collider.GetComponentInParent<EnemyHealth>();
@@ -330,6 +369,113 @@ namespace ForestAdventure
                 : punchDamage;
 
             enemy.TakeDamage(damage);
+        }
+
+        // Visual bullet and impact are presentation only. Raycast above is the
+        // single source of truth for damage, so no double hit/damage occurs.
+        private void SpawnVisualProjectile(Vector3 endPoint, bool didHit, Vector3 hitNormal)
+        {
+            Vector3 startPoint = muzzlePoint != null
+                ? muzzlePoint.position
+                : aimCamera.transform.position;
+
+            if (bulletProjectilePrefab != null)
+            {
+                GameObject bullet = Instantiate(
+                    bulletProjectilePrefab,
+                    startPoint,
+                    Quaternion.identity);
+
+                Vector3 direction = endPoint - startPoint;
+                if (direction.sqrMagnitude > 0.0001f)
+                    bullet.transform.rotation = Quaternion.LookRotation(direction);
+
+                // Prevent visual-only bullets from interfering with future raycasts.
+                foreach (Collider collider in bullet.GetComponentsInChildren<Collider>())
+                    collider.enabled = false;
+
+                StartCoroutine(MoveVisualProjectile(bullet, endPoint, didHit, hitNormal));
+            }
+            else if (didHit)
+            {
+                // Even without a bullet prefab, impact effects still work.
+                SpawnHitEffect(endPoint, hitNormal);
+            }
+        }
+
+        private IEnumerator MoveVisualProjectile(
+            GameObject bullet, Vector3 endPoint, bool didHit, Vector3 hitNormal)
+        {
+            float elapsed = 0f;
+            float speed = Mathf.Max(1f, projectileSpeed);
+            float maxLifetime = Mathf.Max(0.1f, projectileMaxLifetime);
+            bool arrived = false;
+
+            while (bullet != null && elapsed < maxLifetime)
+            {
+                elapsed += Time.deltaTime;
+                bullet.transform.position = Vector3.MoveTowards(
+                    bullet.transform.position, endPoint, speed * Time.deltaTime);
+
+                if ((bullet.transform.position - endPoint).sqrMagnitude <= 0.0001f)
+                {
+                    arrived = true;
+                    break;
+                }
+                yield return null;
+            }
+
+            if (bullet != null)
+                Destroy(bullet);
+
+            if (arrived && didHit)
+                SpawnHitEffect(endPoint, hitNormal);
+        }
+
+        private void SpawnHitEffect(Vector3 point, Vector3 normal)
+        {
+            if (hitEffectPrefab == null)
+                return;
+
+            Quaternion rotation = normal.sqrMagnitude > 0.001f
+                ? Quaternion.LookRotation(normal)
+                : Quaternion.identity;
+            ParticleSystem effect = Instantiate(
+                hitEffectPrefab, point + normal * 0.01f, rotation);
+            effect.Play(true);
+            Destroy(effect.gameObject, Mathf.Max(0.1f, hitEffectLifetime));
+        }
+
+        private void ShowBulletTracer(Vector3 endPoint)
+        {
+            if (bulletTracer == null)
+                return;
+
+            // Reuse the same two-point renderer on every shot.
+            // Prior shots never leave an additional line in the scene.
+            if (tracerRoutine != null)
+                StopCoroutine(tracerRoutine);
+
+            Vector3 startPoint = muzzlePoint != null
+                ? muzzlePoint.position
+                : (bulletTracer.transform != null
+                    ? bulletTracer.transform.position
+                    : aimCamera.transform.position);
+
+            bulletTracer.useWorldSpace = true;
+            bulletTracer.positionCount = 2;
+            bulletTracer.SetPosition(0, startPoint);
+            bulletTracer.SetPosition(1, endPoint);
+            bulletTracer.enabled = true;
+            tracerRoutine = StartCoroutine(HideTracerAfterDelay());
+        }
+
+        private IEnumerator HideTracerAfterDelay()
+        {
+            yield return new WaitForSeconds(tracerDuration);
+            if (bulletTracer != null)
+                bulletTracer.enabled = false;
+            tracerRoutine = null;
         }
 
         private void UpdateInteractionPrompt()

@@ -247509,6 +247509,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8422892626600285392, guid: 214e08cd5e5d74c458e2a81b7ec2c84c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 856986755}
+    - targetCorrespondingSourceObject: {fileID: 8422892626600285392, guid: 214e08cd5e5d74c458e2a81b7ec2c84c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 856986756}
   m_SourcePrefab: {fileID: 100100000, guid: 214e08cd5e5d74c458e2a81b7ec2c84c, type: 3}
 --- !u!1 &856986754 stripped
 GameObject:
@@ -247538,6 +247541,23 @@ CapsuleCollider:
   m_Height: 1
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &856986756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856986754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 581544dedb4a13240a40e4b3138be311, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.ForestGuardianNPC
+  dialogueLines:
+  - "\u4F60\u7D42\u65BC\u9192\u4F86\u4E86\u3002\u6B61\u8FCE\u4F86\u5230\u9019\u7247\u68EE\u6797\u3002"
+  - "\u6CBF\u8DEF\u63A2\u7D22\u4E26\u7559\u610F\u5730\u4E0A\u7684\u69CD\u679D\u8207\u5B50\u5F48\u3002\u6C92\u6709\u69CD\u4E5F\u80FD\u4F7F\u7528\u62F3\u982D\u3002"
+  - "\u8D70\u5230\u524D\u65B9\u7684\u50B3\u9001\u9580\uFF0C\u958B\u59CB\u7B2C\u4E8C\u95DC\u7684\u72E9\u7375\u6311\u6230\u3002"
+  speakerName: "\u68EE\u6797\u5B88\u8B77\u8005"
 --- !u!1001 &857330789
 PrefabInstance:
   m_ObjectHideFlags: 0
