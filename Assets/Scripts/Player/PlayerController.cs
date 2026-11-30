@@ -39,6 +39,50 @@ namespace ForestAdventure
 
         public bool Locked { get; private set; }
 
+#if UNITY_EDITOR
+        private Vector2 debugMove;
+        private Vector3 debugDirection;
+        private CollisionFlags debugCollision;
+        private string debugInput = "None";
+
+        private void OnGUI()
+        {
+            GUI.Box(
+                new Rect(15, 15, 410, 180),
+                "PlayerController Debug"
+            );
+
+            GUI.Label(
+                new Rect(30, 45, 390, 25),
+                "Locked: " + Locked +
+                " | TimeScale: " + Time.timeScale
+            );
+
+            GUI.Label(
+                new Rect(30, 70, 390, 25),
+                "Grounded: " +
+                (controller != null && controller.isGrounded)
+            );
+
+            GUI.Label(
+                new Rect(30, 95, 390, 25),
+                "Input: " + debugInput +
+                " | Move: " + debugMove
+            );
+
+            GUI.Label(
+                new Rect(30, 120, 390, 25),
+                "Direction: " + debugDirection
+            );
+
+            GUI.Label(
+                new Rect(30, 145, 390, 25),
+                "Collision: " + debugCollision +
+                " | Position: " + transform.position
+            );
+        }
+#endif
+
         private void Awake()
         {
             controller = GetComponent<CharacterController>();
@@ -61,6 +105,12 @@ namespace ForestAdventure
                 : CursorLockMode.Locked;
 
             Cursor.visible = value;
+
+#if UNITY_EDITOR
+            Debug.Log(
+                "[PlayerController] SetLocked = " + value
+            );
+#endif
         }
 
         private void Update()
@@ -71,6 +121,10 @@ namespace ForestAdventure
             Vector2 move = Vector2.zero;
             Vector2 mouseLook = Vector2.zero;
             Vector2 padLook = Vector2.zero;
+
+#if UNITY_EDITOR
+            debugInput = "None";
+#endif
 
             // 鍵盤 WASD
             if (Keyboard.current != null)
@@ -84,6 +138,20 @@ namespace ForestAdventure
                     (keyboard.wKey.isPressed ? 1f : 0f) -
                     (keyboard.sKey.isPressed ? 1f : 0f)
                 );
+
+#if UNITY_EDITOR
+                if (move.sqrMagnitude > 0f)
+                {
+                    debugInput = "Keyboard";
+
+                    if (keyboard.wKey.wasPressedThisFrame)
+                    {
+                        Debug.Log(
+                            "[PlayerController] W 已按下，Move = " + move
+                        );
+                    }
+                }
+#endif
             }
 
             // 滑鼠
@@ -102,6 +170,10 @@ namespace ForestAdventure
                 if (stickMove.magnitude > moveDeadzone)
                 {
                     move = stickMove;
+
+#if UNITY_EDITOR
+                    debugInput = "Gamepad";
+#endif
                 }
 
                 Vector2 stickLook = pad.rightStick.ReadValue();
@@ -112,13 +184,13 @@ namespace ForestAdventure
                 }
             }
 
-            // 只有桌面模式才由程式控制視角
+            // 桌面模式才由程式控制視角
             if (!vrMode)
             {
                 UpdateDesktopLook(mouseLook, padLook);
             }
 
-            // VR 模式由 Cardboard 追蹤 Camera 旋轉
+            // VR 模式使用 Cardboard 追蹤的頭部方向
             Vector3 direction = GetMoveDirection(move);
 
             Vector3 horizontalVelocity =
@@ -136,7 +208,14 @@ namespace ForestAdventure
                 horizontalVelocity +
                 Vector3.up * verticalVelocity;
 
-            controller.Move(velocity * Time.deltaTime);
+            CollisionFlags collision =
+                controller.Move(velocity * Time.deltaTime);
+
+#if UNITY_EDITOR
+            debugMove = move;
+            debugDirection = direction;
+            debugCollision = collision;
+#endif
         }
 
         private void UpdateDesktopLook(
@@ -181,8 +260,6 @@ namespace ForestAdventure
                 moveRelativeToHead &&
                 playerCamera != null)
             {
-                // 使用頭部的水平方向移動
-                // 忽略抬頭、低頭的垂直角度
                 forward = Vector3.ProjectOnPlane(
                     playerCamera.transform.forward,
                     Vector3.up
