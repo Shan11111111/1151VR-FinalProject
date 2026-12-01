@@ -84,6 +84,14 @@ namespace ForestAdventure
         private float nextAttack;
         private PlayerController movement;
 
+        // 由實際攻擊結果發出提示，避免 UI 自己判斷出假命中。
+        public event System.Action<string> AttackFeedback;
+
+        private void ReportAttackFeedback(string message)
+        {
+            AttackFeedback?.Invoke(message);
+        }
+
         public string ActiveWeaponName =>
             !hasGun || !gunEquipped
                 ? "Fists"
@@ -348,17 +356,39 @@ namespace ForestAdventure
             }
 
             if (!didHit)
+            {
+                // 主要傷害判定仍然只使用上面的 Raycast。
+                // 額外查看遠方是否有敵人，只用來顯示距離提示，不造成傷害。
+                float hintDistance = Mathf.Max(range + 1f, 100f);
+                if (Physics.Raycast(ray, out RaycastHit distantHit,
+                    hintDistance, ~0, QueryTriggerInteraction.Ignore))
+                {
+                    EnemyHealth distantEnemy =
+                        distantHit.collider.GetComponentInParent<EnemyHealth>();
+                    ReportAttackFeedback(distantEnemy != null
+                        ? "距離太遠，無法攻擊"
+                        : "這不是敵人");
+                }
+                else
+                {
+                    ReportAttackFeedback("未瞄準目標");
+                }
                 return;
+            }
 
             EnemyHealth enemy =
                 hit.collider.GetComponentInParent<EnemyHealth>();
 
             if (enemy == null)
+            {
+                ReportAttackFeedback("這不是敵人");
                 return;
+            }
 
             if (enemy.GetComponent<BossController>() != null &&
                 !specialGunEquipped)
             {
+                ReportAttackFeedback("需要特殊槍枝才能攻擊熊王");
                 return;
             }
 
@@ -369,6 +399,7 @@ namespace ForestAdventure
                 : punchDamage;
 
             enemy.TakeDamage(damage);
+            ReportAttackFeedback("命中敵人！");
         }
 
         // Visual bullet and impact are presentation only. Raycast above is the
