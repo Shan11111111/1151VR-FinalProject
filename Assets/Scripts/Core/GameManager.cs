@@ -1,17 +1,9 @@
-
 using System;
 using UnityEngine;
 
 namespace ForestAdventure
 {
-    public enum GamePhase
-    {
-        Explore,
-        Hunting,
-        Boss,
-        Won,
-        Lost
-    }
+    public enum GamePhase { Explore, Hunting, Boss, Won, Lost }
 
     public class GameManager : MonoBehaviour
     {
@@ -20,55 +12,34 @@ namespace ForestAdventure
         [Header("Inspector adjustable rules")]
         [Min(1)] public int requiredKills = 30;
         [Min(1)] public int requiredCollectedGems = 30;
-
         [Min(10)] public float explorationSeconds = 180f;
         [Min(10)] public float huntingSeconds = 240f;
         [Min(10)] public float bossSeconds = 120f;
-
         public bool persistAcrossScenes;
 
-        public GamePhase Phase { get; private set; } =
-            GamePhase.Explore;
-
-        public GamePhase LastPlayablePhase { get; private set; } =
-            GamePhase.Explore;
-
+        public GamePhase Phase { get; private set; } = GamePhase.Explore;
+        public GamePhase LastPlayablePhase { get; private set; } = GamePhase.Explore;
         public bool QuestAccepted { get; private set; }
-
         public bool SpecialGunUnlocked { get; private set; }
-
-        public bool BossPortalActive =>
-            Phase == GamePhase.Hunting && SpecialGunUnlocked;
-
+        public bool BossPortalActive => Phase == GamePhase.Hunting && SpecialGunUnlocked;
         public int Kills { get; private set; }
         public int Gems { get; private set; }
         public int GemsCollectedTotal { get; private set; }
-
         public float TimeLeft { get; private set; }
+        public bool HuntingComplete => Kills >= requiredKills;
+        public bool ExplorationStarted => Phase == GamePhase.Explore && QuestAccepted;
 
-        public bool HuntingComplete =>
-            Kills >= requiredKills;
-
-        // 第一關是否已經正式開始
-        public bool ExplorationStarted =>
-            Phase == GamePhase.Explore && QuestAccepted;
-
-        // 是否正在進行倒數
         public bool IsTimerRunning
         {
             get
             {
-                if (Phase == GamePhase.Explore)
-                    return QuestAccepted;
-
-                return Phase == GamePhase.Hunting ||
-                       Phase == GamePhase.Boss;
+                if (Phase == GamePhase.Explore) return QuestAccepted;
+                if (Phase == GamePhase.Hunting) return !SpecialGunUnlocked;
+                return Phase == GamePhase.Boss;
             }
         }
 
-        public PlayerProgressData Progress { get; private set; } =
-            new PlayerProgressData();
-
+        public PlayerProgressData Progress { get; private set; } = new PlayerProgressData();
         public event Action Changed;
         public event Action<GamePhase> PhaseChanged;
         public event Action PlayerEaten;
@@ -82,219 +53,133 @@ namespace ForestAdventure
             }
 
             Instance = this;
-
             TimeLeft = explorationSeconds;
-
-            if (persistAcrossScenes)
-                DontDestroyOnLoad(gameObject);
+            if (persistAcrossScenes) DontDestroyOnLoad(gameObject);
         }
 
         private void OnDestroy()
         {
-            if (Instance == this)
-                Instance = null;
+            if (Instance == this) Instance = null;
         }
 
         private void Update()
         {
-            // 主選單、尚未接任務、勝利、失敗時不倒數
-            if (!IsTimerRunning)
-                return;
-
-            TimeLeft = Mathf.Max(
-                0f,
-                TimeLeft - Time.deltaTime
-            );
-
+            if (!IsTimerRunning) return;
+            TimeLeft = Mathf.Max(0f, TimeLeft - Time.deltaTime);
             if (TimeLeft <= 0f)
             {
-                Debug.Log(
-                    "[GameManager] 時間結束，挑戰失敗"
-                );
-
+                Debug.Log("[GameManager] 時間結束，挑戰失敗");
                 ChangePhase(GamePhase.Lost);
             }
         }
 
         public void CapturePlayer()
         {
-            PlayerCombat combat =
-                FindFirstObjectByType<PlayerCombat>();
-
+            PlayerCombat combat = FindFirstObjectByType<PlayerCombat>();
             Progress.Capture(combat, this);
         }
 
-        // NPC 對話完成後呼叫
         public void AcceptQuest()
         {
-            if (Phase != GamePhase.Explore)
-                return;
-
-            // 防止重複接受任務
-            if (QuestAccepted)
-                return;
-
+            if (Phase != GamePhase.Explore || QuestAccepted) return;
             QuestAccepted = true;
-
-            // 第一關正式從完整時間開始
             TimeLeft = explorationSeconds;
-
-            Debug.Log(
-                "[GameManager] 已接受第一關任務，開始倒數：" +
-                explorationSeconds + " 秒"
-            );
-
+            Debug.Log("[GameManager] 已接受第一關任務，開始倒數：" + explorationSeconds + " 秒");
             NotifyChanged();
         }
 
-        // 第一關完成，切換第二關
         public void CompleteExploration()
         {
-            if (Phase != GamePhase.Explore ||
-                !QuestAccepted)
-            {
-                return;
-            }
-
+            if (Phase != GamePhase.Explore || !QuestAccepted) return;
             CapturePlayer();
-
             TimeLeft = huntingSeconds;
-
             ChangePhase(GamePhase.Hunting);
-
-            Debug.Log(
-                "[GameManager] 第一關完成，進入第二關"
-            );
+            Debug.Log("[GameManager] 第一關完成，進入第二關");
         }
 
         public void RegisterKill()
         {
-            if (Phase != GamePhase.Hunting ||
-                HuntingComplete)
-            {
-                return;
-            }
-
+            if (Phase != GamePhase.Hunting || HuntingComplete) return;
             Kills++;
-
-            Debug.Log(
-                "[GameManager] 擊殺動物：" +
-                Kills + "/" + requiredKills
-            );
-
+            Debug.Log("[GameManager] 擊殺動物：" + Kills + "/" + requiredKills);
             NotifyChanged();
+            CheckHuntingCompletion();
         }
 
         public void AddGems(int amount)
         {
-            if (Phase != GamePhase.Hunting ||
-                amount <= 0)
-            {
-                return;
-            }
-
+            if (Phase != GamePhase.Hunting || amount <= 0) return;
             Gems += amount;
             GemsCollectedTotal += amount;
-
             NotifyChanged();
+            CheckHuntingCompletion();
         }
 
-        // 解鎖特殊槍，但不直接進入 Boss 關
+        private void CheckHuntingCompletion()
+        {
+            if (Phase == GamePhase.Hunting &&
+                HuntingComplete &&
+                GemsCollectedTotal >= requiredCollectedGems)
+            {
+                TryUnlockSpecialGun();
+            }
+        }
+
         public bool TryUnlockSpecialGun()
         {
             if (Phase != GamePhase.Hunting ||
                 !HuntingComplete ||
                 GemsCollectedTotal < requiredCollectedGems)
-            {
                 return false;
-            }
 
-            if (SpecialGunUnlocked)
-                return true;
-
+            if (SpecialGunUnlocked) return true;
             SpecialGunUnlocked = true;
 
-            PlayerCombat combat =
-                FindFirstObjectByType<PlayerCombat>();
-
+            PlayerCombat combat = FindFirstObjectByType<PlayerCombat>();
             if (combat != null)
             {
                 combat.UnlockSpecialGun();
-                combat.AddReserveAmmo(
-                    combat.specialUnlockAmmo
-                );
+                combat.AddReserveAmmo(combat.specialUnlockAmmo);
             }
 
             CapturePlayer();
             NotifyChanged();
-
-            Debug.Log(
-                "[GameManager] 特殊槍已解鎖"
-            );
-
+            Debug.Log("[GameManager] 第二關 30/30 完成，特殊槍已解鎖，第三關傳送門開啟，倒數停止");
             return true;
         }
 
         public bool EnterBossPortal()
         {
-            if (!BossPortalActive)
-                return false;
-
+            if (!BossPortalActive) return false;
             CapturePlayer();
-
             TimeLeft = bossSeconds;
-
             ChangePhase(GamePhase.Boss);
-
-            Debug.Log(
-                "[GameManager] 進入第三關 Boss 戰"
-            );
-
+            Debug.Log("[GameManager] 進入第三關 Boss 戰");
             return true;
         }
 
-        // 保留舊測試程式相容性
-        public bool TryUnlockBoss()
-        {
-            return TryUnlockSpecialGun() &&
-                   EnterBossPortal();
-        }
+        public bool TryUnlockBoss() => TryUnlockSpecialGun() && EnterBossPortal();
 
         public void BossDefeated()
         {
-            if (Phase == GamePhase.Boss)
-                ChangePhase(GamePhase.Won);
+            if (Phase == GamePhase.Boss) ChangePhase(GamePhase.Won);
         }
 
         public void EatenByBoss()
         {
-            if (Phase != GamePhase.Boss)
-                return;
-
+            if (Phase != GamePhase.Boss) return;
             PlayerEaten?.Invoke();
-
             ChangePhase(GamePhase.Lost);
         }
 
         public void RestartPhase()
         {
             GamePhase restart = LastPlayablePhase;
-
             Phase = restart;
+            TimeLeft = restart == GamePhase.Explore ? explorationSeconds :
+                       restart == GamePhase.Hunting ? huntingSeconds : bossSeconds;
 
-            TimeLeft =
-                restart == GamePhase.Explore
-                    ? explorationSeconds
-                    : restart == GamePhase.Hunting
-                        ? huntingSeconds
-                        : bossSeconds;
-
-            if (restart == GamePhase.Explore)
-            {
-                // 重新對話前不計時
-                QuestAccepted = false;
-            }
-
+            if (restart == GamePhase.Explore) QuestAccepted = false;
             if (restart == GamePhase.Hunting)
             {
                 Kills = 0;
@@ -304,7 +189,6 @@ namespace ForestAdventure
             }
 
             NotifyChanged();
-
             PhaseChanged?.Invoke(Phase);
         }
 
@@ -312,45 +196,28 @@ namespace ForestAdventure
         {
             Phase = GamePhase.Explore;
             LastPlayablePhase = GamePhase.Explore;
-
             QuestAccepted = false;
-
             Kills = 0;
             Gems = 0;
             GemsCollectedTotal = 0;
-
             SpecialGunUnlocked = false;
-
             TimeLeft = explorationSeconds;
-
             Progress = new PlayerProgressData();
-
             NotifyChanged();
-
             PhaseChanged?.Invoke(Phase);
         }
 
-        public void NotifyChanged()
-        {
-            Changed?.Invoke();
-        }
+        public void NotifyChanged() => Changed?.Invoke();
 
         private void ChangePhase(GamePhase phase)
         {
-            if (phase == Phase)
-                return;
-
+            if (phase == Phase) return;
             Phase = phase;
-
             if (phase == GamePhase.Explore ||
                 phase == GamePhase.Hunting ||
                 phase == GamePhase.Boss)
-            {
                 LastPlayablePhase = phase;
-            }
-
             NotifyChanged();
-
             PhaseChanged?.Invoke(phase);
         }
     }
