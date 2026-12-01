@@ -7874,10 +7874,10 @@ MonoBehaviour:
   hasGun: 0
   gunEquipped: 0
   magazineSize: 8
-  magazine: 8
-  reserveAmmo: 40
-  gunDamage: 4
-  punchDamage: 1
+  magazine: 0
+  reserveAmmo: 0
+  gunDamage: 20
+  punchDamage: 10
   specialGunDamage: 12
   specialUnlockAmmo: 80
   specialGunUnlocked: 0

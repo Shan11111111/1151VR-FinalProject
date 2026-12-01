@@ -18,11 +18,11 @@ namespace ForestAdventure
         public bool gunEquipped = false;
 
         public int magazineSize = 8;
-        public int magazine = 8;
-        public int reserveAmmo = 40;
+        public int magazine = 0; // 開始沒有裝填子彈
+        public int reserveAmmo = 0; // 需透過拾取子彈補充
 
-        [Min(1)] public int gunDamage = 4;
-        [Min(1)] public int punchDamage = 1;
+        [Min(1)] public int gunDamage = 10; // 40 HP 動物：4 發
+        [Min(1)] public int punchDamage = 7; // 40 HP 動物：6 下
         [Min(1)] public int specialGunDamage = 12;
         [Min(0)] public int specialUnlockAmmo = 80;
 
@@ -308,7 +308,9 @@ namespace ForestAdventure
             {
                 if (magazine <= 0)
                 {
-                    Reload();
+                    // 不自動裝填：由玩家按 R / 手把 □ 裝填。
+                    // AmmoWarningUI 已負責顯示「請裝填」或「請蒐集子彈」，
+                    // 這裡不重複彈出 AttackFeedback，以免畫面疊兩則提示。
                     return;
                 }
 
