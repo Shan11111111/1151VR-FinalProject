@@ -78,6 +78,12 @@ namespace ForestAdventure
         public float shootRecoilAngle = 9f;
         public float shootRecoilDuration = 0.13f;
 
+        [Header("Reload Animation")]
+        [Min(0.1f)] public float reloadDuration = 1.2f;
+        public float reloadTiltAngle = 55f;
+        public bool isReloading = false;
+
+        private Coroutine reloadRoutine;
         private Coroutine visualMotion;
         private Coroutine tracerRoutine;
         private Quaternion visualRestRotation;
@@ -120,6 +126,20 @@ namespace ForestAdventure
 
         private void OnDisable()
         {
+            if (reloadRoutine != null)
+            {
+                StopCoroutine(reloadRoutine);
+                reloadRoutine = null;
+            }
+            isReloading = false;
+            if (visualMotion != null)
+            {
+                StopCoroutine(visualMotion);
+                visualMotion = null;
+            }
+            if (weaponVisualPivot != null)
+                weaponVisualPivot.localRotation = visualRestRotation;
+
             HideInteractionPrompt();
             if (tracerRoutine != null)
             {
@@ -241,6 +261,9 @@ namespace ForestAdventure
 
         public void SwitchWeapon()
         {
+            if (isReloading)
+                return;
+
             if (!hasGun)
                 return;
 
@@ -284,22 +307,60 @@ namespace ForestAdventure
 
         private void Reload()
         {
-            if (!hasGun || reserveAmmo <= 0)
+            if (!hasGun || !gunEquipped || isReloading || reserveAmmo <= 0)
                 return;
 
-            int needed = magazineSize - magazine;
-            int added = Mathf.Min(needed, reserveAmmo);
+            if (magazine >= magazineSize)
+                return;
 
+            reloadRoutine = StartCoroutine(ReloadAnimation());
+        }
+
+        private IEnumerator ReloadAnimation()
+        {
+            isReloading = true;
+
+            // 避免與上一個拳擊或後座力動作同時控制槍枝。
+            if (visualMotion != null)
+            {
+                StopCoroutine(visualMotion);
+                visualMotion = null;
+            }
+
+            TrySetAnimatorTrigger(reloadTrigger);
+            Quaternion rest = visualRestRotation;
+            Quaternion lowered = rest * Quaternion.Euler(reloadTiltAngle, 0f, 0f);
+            float duration = Mathf.Max(0.1f, reloadDuration);
+            float elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float progress = Mathf.Clamp01(elapsed / duration);
+                // 0 -> 1 -> 0，槍枝下壓後回到原位。
+                float dip = Mathf.Sin(progress * Mathf.PI);
+                if (weaponVisualPivot != null)
+                    weaponVisualPivot.localRotation = Quaternion.Slerp(rest, lowered, dip);
+                yield return null;
+            }
+
+            if (weaponVisualPivot != null)
+                weaponVisualPivot.localRotation = rest;
+
+            // 動畫結束後才扣備用彈藥並補入彈匣。
+            int needed = Mathf.Max(0, magazineSize - magazine);
+            int added = Mathf.Min(needed, reserveAmmo);
             magazine += added;
             reserveAmmo -= added;
 
-            if (added > 0)
-                TrySetAnimatorTrigger(reloadTrigger);
+            isReloading = false;
+            reloadRoutine = null;
+            Debug.Log($"[Reload] 裝填完成：{magazine}/{magazineSize}，備用 {reserveAmmo}");
         }
 
         private void Attack()
         {
-            if (aimCamera == null)
+            if (isReloading || aimCamera == null)
                 return;
 
             bool gun = hasGun && gunEquipped;
