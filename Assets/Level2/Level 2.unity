@@ -3989,6 +3989,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 16605058}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 16605060}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &16605056 stripped
 GameObject:
@@ -4028,6 +4031,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &16605060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16605056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 1
+  target: {fileID: 0}
+  huntCentre: {x: 4.078831, y: 10.000001, z: 11.551299}
+  huntRadius: 8
+  speed: 2.5
+  detectionRange: 10
 --- !u!1001 &16769076
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5880,6 +5901,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 25396795}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 25396797}
   m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
 --- !u!1 &25396793 stripped
 GameObject:
@@ -5919,6 +5943,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &25396797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 25396793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 2
+  target: {fileID: 0}
+  huntCentre: {x: -1.3797612, y: 10.000001, z: 7.1288757}
+  huntRadius: 10
+  speed: 3.5
+  detectionRange: 12
 --- !u!1001 &26217021
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10346,6 +10388,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 41731078}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 41731080}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &41731076 stripped
 GameObject:
@@ -10385,6 +10430,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &41731080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41731076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 0
+  target: {fileID: 0}
+  huntCentre: {x: 4.7719975, y: 10.000002, z: 0.61343706}
+  huntRadius: 12
+  speed: 2
+  detectionRange: 10
 --- !u!1001 &41842933
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30196,6 +30259,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 118258500}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 118258502}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &118258498 stripped
 GameObject:
@@ -30235,6 +30301,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &118258502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 118258498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 1
+  target: {fileID: 0}
+  huntCentre: {x: 4.2554245, y: 10.000001, z: 14.191149}
+  huntRadius: 8
+  speed: 2.5
+  detectionRange: 10
 --- !u!1001 &118273959
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41887,6 +41971,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 157624817}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 157624819}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &157624815 stripped
 GameObject:
@@ -41926,6 +42013,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &157624819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 157624815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 1
+  target: {fileID: 0}
+  huntCentre: {x: 1.4231417, y: 10.000001, z: 14.305851}
+  huntRadius: 8
+  speed: 2.5
+  detectionRange: 10
 --- !u!1001 &157692143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77702,6 +77807,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 287882986}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 287882988}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &287882984 stripped
 GameObject:
@@ -77741,6 +77849,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &287882988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 287882984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 1
+  target: {fileID: 0}
+  huntCentre: {x: 4.075304, y: 10, z: 12.751119}
+  huntRadius: 8
+  speed: 2.5
+  detectionRange: 10
 --- !u!1001 &287955169
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -90912,6 +91038,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 333020994}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 333020996}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &333020992 stripped
 GameObject:
@@ -90951,6 +91080,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &333020996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333020992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 0
+  target: {fileID: 0}
+  huntCentre: {x: 5.262548, y: 10.0309515, z: -1.7567217}
+  huntRadius: 12
+  speed: 2
+  detectionRange: 10
 --- !u!1001 &333562708
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -145544,6 +145691,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 509505935}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 509505937}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &509505933 stripped
 GameObject:
@@ -145583,6 +145733,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &509505937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509505933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 0
+  target: {fileID: 0}
+  huntCentre: {x: 3.8572805, y: 9.999998, z: -1.2405182}
+  huntRadius: 12
+  speed: 2
+  detectionRange: 10
 --- !u!1001 &509846361
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -157741,6 +157909,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 553072857}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 553072859}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &553072855 stripped
 GameObject:
@@ -157780,6 +157951,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &553072859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553072855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 1
+  target: {fileID: 0}
+  huntCentre: {x: 1.7633799, y: 9.999999, z: 12.685308}
+  huntRadius: 8
+  speed: 2.5
+  detectionRange: 10
 --- !u!1001 &553185323
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -165803,6 +165992,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 580799103}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 580799105}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &580799101 stripped
 GameObject:
@@ -165842,6 +166034,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &580799105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 580799101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 0
+  target: {fileID: 0}
+  huntCentre: {x: 1.3580109, y: 10, z: 0.0012328785}
+  huntRadius: 12
+  speed: 2
+  detectionRange: 10
 --- !u!1001 &581265408
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -190448,6 +190658,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 653133447}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 653133449}
   m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
 --- !u!1 &653133445 stripped
 GameObject:
@@ -190487,6 +190700,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &653133449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653133445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 2
+  target: {fileID: 0}
+  huntCentre: {x: -3.9304008, y: 10.000003, z: 9.43392}
+  huntRadius: 10
+  speed: 3.5
+  detectionRange: 12
 --- !u!1001 &653154285
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -202405,6 +202636,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 696998548}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 696998550}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &696998546 stripped
 GameObject:
@@ -202444,6 +202678,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &696998550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 696998546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 0
+  target: {fileID: 0}
+  huntCentre: {x: -0.042251606, y: 9.999999, z: -2.5235062}
+  huntRadius: 12
+  speed: 2
+  detectionRange: 10
 --- !u!1001 &697324506
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -258387,6 +258639,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 883516509}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 883516511}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &883516507 stripped
 GameObject:
@@ -258426,6 +258681,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &883516511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883516507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 0
+  target: {fileID: 0}
+  huntCentre: {x: 2.5849628, y: 10, z: -2.144476}
+  huntRadius: 12
+  speed: 2
+  detectionRange: 10
 --- !u!1001 &883568853
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -261322,6 +261595,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 892979534}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 892979536}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &892979532 stripped
 GameObject:
@@ -261361,6 +261637,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &892979536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 892979532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 0
+  target: {fileID: 0}
+  huntCentre: {x: 3.4987519, y: 9.999998, z: 0.47488576}
+  huntRadius: 12
+  speed: 2
+  detectionRange: 10
 --- !u!1001 &893355544
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -286813,6 +287107,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 979504416}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 979504418}
   m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
 --- !u!1 &979504414 stripped
 GameObject:
@@ -286852,6 +287149,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &979504418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979504414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 2
+  target: {fileID: 0}
+  huntCentre: {x: -1.4567285, y: 9.999998, z: 4.8296275}
+  huntRadius: 10
+  speed: 3.5
+  detectionRange: 12
 --- !u!1001 &979966323
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -341132,6 +341447,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1167469124}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1167469126}
   m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
 --- !u!1 &1167469122 stripped
 GameObject:
@@ -341171,6 +341489,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &1167469126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167469122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 2
+  target: {fileID: 0}
+  huntCentre: {x: -1.5184348, y: 9.999999, z: 12.021588}
+  huntRadius: 10
+  speed: 3.5
+  detectionRange: 12
 --- !u!1001 &1167564500
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -354237,6 +354573,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1211107284}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1211107286}
   m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
 --- !u!1 &1211107282 stripped
 GameObject:
@@ -354276,6 +354615,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &1211107286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1211107282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 2
+  target: {fileID: 0}
+  huntCentre: {x: -2.6725001, y: 9.999999, z: 9.3708}
+  huntRadius: 10
+  speed: 3.5
+  detectionRange: 12
 --- !u!1001 &1211311018
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -393532,6 +393889,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1338700777}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1338700779}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &1338700775 stripped
 GameObject:
@@ -393571,6 +393931,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &1338700779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338700775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 1
+  target: {fileID: 0}
+  huntCentre: {x: 0.1680319, y: 10, z: 12.702492}
+  huntRadius: 8
+  speed: 2.5
+  detectionRange: 10
 --- !u!1001 &1339173248
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -403476,6 +403854,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1358993157}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1358993159}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &1358993155 stripped
 GameObject:
@@ -403515,6 +403896,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &1358993159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1358993155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 1
+  target: {fileID: 0}
+  huntCentre: {x: 2.9122977, y: 9.999998, z: 14.387737}
+  huntRadius: 8
+  speed: 2.5
+  detectionRange: 10
 --- !u!1001 &1359713566
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -421926,6 +422325,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1417025028}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1417025030}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &1417025026 stripped
 GameObject:
@@ -421965,6 +422367,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &1417025030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417025026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 1
+  target: {fileID: 0}
+  huntCentre: {x: 1.8248323, y: 9.999998, z: 11.376747}
+  huntRadius: 8
+  speed: 2.5
+  detectionRange: 10
 --- !u!1001 &1417535885
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -428015,6 +428435,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1436547359}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1436547361}
   m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
 --- !u!1 &1436547357 stripped
 GameObject:
@@ -428054,6 +428477,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &1436547361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436547357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 2
+  target: {fileID: 0}
+  huntCentre: {x: -2.8117518, y: 9.999998, z: 6.9287343}
+  huntRadius: 10
+  speed: 3.5
+  detectionRange: 12
 --- !u!1001 &1436659656
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -446130,6 +446571,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1503051000}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1503051002}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &1503050998 stripped
 GameObject:
@@ -446169,6 +446613,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &1503051002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503050998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 0
+  target: {fileID: 0}
+  huntCentre: {x: 0.25480542, y: 9.999996, z: 0.4829782}
+  huntRadius: 12
+  speed: 2
+  detectionRange: 10
 --- !u!1001 &1503095489
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -478699,6 +479161,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1603502392}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1603502394}
   m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
 --- !u!1 &1603502390 stripped
 GameObject:
@@ -478738,6 +479203,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &1603502394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603502390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 2
+  target: {fileID: 0}
+  huntCentre: {x: -4.4113007, y: 10.000001, z: 4.1177545}
+  huntRadius: 10
+  speed: 3.5
+  detectionRange: 12
 --- !u!1001 &1604083125
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -506972,6 +507455,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1698144584}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1698144586}
   m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
 --- !u!1 &1698144582 stripped
 GameObject:
@@ -507011,6 +507497,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &1698144586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1698144582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 2
+  target: {fileID: 0}
+  huntCentre: {x: -4.065163, y: 9.999998, z: 6.6369944}
+  huntRadius: 10
+  speed: 3.5
+  detectionRange: 12
 --- !u!1001 &1698916736
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -568360,10 +568864,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
   behaviour: 1
   target: {fileID: 0}
-  huntCentre: {x: 3.0089, y: 10, z: 4.11}
-  huntRadius: 24
+  huntCentre: {x: 3.0089695, y: 10.000002, z: 4.11}
+  huntRadius: 8
   speed: 2.5
-  detectionRange: 5
+  detectionRange: 10
 --- !u!1001 &1904738248
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -571777,6 +572281,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1915688257}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1915688259}
   m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
 --- !u!1 &1915688255 stripped
 GameObject:
@@ -571816,6 +572323,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &1915688259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915688255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 2
+  target: {fileID: 0}
+  huntCentre: {x: -2.6635063, y: 10, z: 4.3540797}
+  huntRadius: 10
+  speed: 3.5
+  detectionRange: 12
 --- !u!1001 &1915788625
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -586817,6 +587342,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1964644851}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1964644853}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &1964644849 stripped
 GameObject:
@@ -586856,6 +587384,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &1964644853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1964644849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 1
+  target: {fileID: 0}
+  huntCentre: {x: 2.805244, y: 10.000001, z: 12.839654}
+  huntRadius: 8
+  speed: 2.5
+  detectionRange: 10
 --- !u!1001 &1964761476
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -587629,6 +588175,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1966301294}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1966301296}
   m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
 --- !u!1 &1966301292 stripped
 GameObject:
@@ -587668,6 +588217,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &1966301296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966301292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 2
+  target: {fileID: 0}
+  huntCentre: {x: -1.3650832, y: 9.999998, z: 9.412052}
+  huntRadius: 10
+  speed: 3.5
+  detectionRange: 12
 --- !u!1001 &1967139557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -605587,6 +606154,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2031493736}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2031493738}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &2031493734 stripped
 GameObject:
@@ -605626,6 +606196,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &2031493738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2031493734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 0
+  target: {fileID: 0}
+  huntCentre: {x: 1.4909971, y: 10.000001, z: -2.3535645}
+  huntRadius: 12
+  speed: 2
+  detectionRange: 10
 --- !u!1001 &2031888567
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -614115,6 +614703,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2061955739}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2061955741}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &2061955737 stripped
 GameObject:
@@ -614154,6 +614745,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
   maxHealth: 40
+--- !u!114 &2061955741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2061955737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 0
+  target: {fileID: 0}
+  huntCentre: {x: 2.4471433, y: 9.999998, z: 0.3508177}
+  huntRadius: 12
+  speed: 2
+  detectionRange: 10
 --- !u!1001 &2062117432
 PrefabInstance:
   m_ObjectHideFlags: 0
