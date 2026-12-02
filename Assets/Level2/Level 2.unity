@@ -568286,6 +568286,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1904623850}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1904623851}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &1904623847 stripped
 GameObject:
@@ -568327,7 +568330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95924a2644c4688429600c49b14221ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyHealth
-  maxHealth: 4
+  maxHealth: 40
 --- !u!114 &1904623850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -568343,6 +568346,24 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+--- !u!114 &1904623851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904623847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 805fef82b4a084246b6cac69fa2215f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.EnemyAI
+  behaviour: 1
+  target: {fileID: 0}
+  huntCentre: {x: 3.0089, y: 10, z: 4.11}
+  huntRadius: 24
+  speed: 2.5
+  detectionRange: 5
 --- !u!1001 &1904738248
 PrefabInstance:
   m_ObjectHideFlags: 0
