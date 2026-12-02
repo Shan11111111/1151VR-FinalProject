@@ -28,6 +28,7 @@ namespace ForestAdventure
 
         public bool specialGunUnlocked;
         public bool specialGunEquipped;
+        public bool infiniteSpecialAmmo = true;
 
         [Header("Attack Settings")]
         public float shootRange = 75f;
@@ -307,6 +308,9 @@ namespace ForestAdventure
 
         private void Reload()
         {
+            if (specialGunUnlocked && specialGunEquipped && infiniteSpecialAmmo)
+                return;
+
             if (!hasGun || !gunEquipped || isReloading || reserveAmmo <= 0)
                 return;
 
@@ -364,18 +368,19 @@ namespace ForestAdventure
                 return;
 
             bool gun = hasGun && gunEquipped;
+            bool usingSpecialGun = gun && specialGunUnlocked && specialGunEquipped;
+            bool consumeMagazine = gun && !(usingSpecialGun && infiniteSpecialAmmo);
 
             if (gun)
             {
-                if (magazine <= 0)
+                // 特殊槍可無限射擊；普通槍維持彈匣與手動裝填機制。
+                if (consumeMagazine)
                 {
-                    // 不自動裝填：由玩家按 R / 手把 □ 裝填。
-                    // AmmoWarningUI 已負責顯示「請裝填」或「請蒐集子彈」，
-                    // 這裡不重複彈出 AttackFeedback，以免畫面疊兩則提示。
-                    return;
-                }
+                    if (magazine <= 0)
+                        return;
 
-                magazine--;
+                    magazine--;
+                }
 
                 if (muzzleFlash != null)
                     muzzleFlash.Play(true);
@@ -396,72 +401,88 @@ namespace ForestAdventure
             }
 
             float range = gun ? shootRange : meleeRange;
+            Ray ray = new Ray(aimCamera.transform.position, aimCamera.transform.forward);
 
-            // One Raycast drives both hit detection and the visual tracer.
-            // The ray starts at the camera so shots follow the central crosshair.
-            Ray ray = new Ray(
-                aimCamera.transform.position,
-                aimCamera.transform.forward);
-            bool didHit = Physics.Raycast(
-                ray,
-                out RaycastHit hit,
-                range,
-                ~0,
-                QueryTriggerInteraction.Ignore);
+            // 排除玩家自己的 Collider，避免攝影機或手部攔截射線。
+            // 但不穿透其他場景障礙物。
+            RaycastHit[] hits = Physics.RaycastAll(
+                ray, range, ~0, QueryTriggerInteraction.Ignore);
+            System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+
+            RaycastHit hit = default;
+            bool didHit = false;
+
+            foreach (RaycastHit candidate in hits)
+            {
+                Collider col = candidate.collider;
+                if (col == null)
+                    continue;
+                if (col.transform == transform || col.transform.IsChildOf(transform))
+                    continue;
+
+                hit = candidate;
+                didHit = true;
+                break;
+            }
 
             if (gun)
             {
-                Vector3 endPoint = didHit
-                    ? hit.point
-                    : ray.GetPoint(range);
+                Vector3 endPoint = didHit ? hit.point : ray.GetPoint(range);
                 ShowBulletTracer(endPoint);
                 SpawnVisualProjectile(endPoint, didHit, didHit ? hit.normal : Vector3.up);
             }
 
             if (!didHit)
             {
-                // 主要傷害判定仍然只使用上面的 Raycast。
-                // 額外查看遠方是否有敵人，只用來顯示距離提示，不造成傷害。
-                float hintDistance = Mathf.Max(range + 1f, 100f);
-                if (Physics.Raycast(ray, out RaycastHit distantHit,
-                    hintDistance, ~0, QueryTriggerInteraction.Ignore))
+                // 只判斷距離提示，不能跨越射程造成實際傷害。
+                RaycastHit[] distantHits = Physics.RaycastAll(
+                    ray, Mathf.Max(range + 1f, 100f), ~0,
+                    QueryTriggerInteraction.Ignore);
+                System.Array.Sort(distantHits, (a, b) => a.distance.CompareTo(b.distance));
+
+                foreach (RaycastHit distantHit in distantHits)
                 {
-                    EnemyHealth distantEnemy =
-                        distantHit.collider.GetComponentInParent<EnemyHealth>();
-                    ReportAttackFeedback(distantEnemy != null
+                    Collider col = distantHit.collider;
+                    if (col == null || col.transform == transform ||
+                        col.transform.IsChildOf(transform))
+                        continue;
+
+                    EnemyHealth farEnemy = col.GetComponentInParent<EnemyHealth>();
+                    ReportAttackFeedback(farEnemy != null
                         ? "距離太遠，無法攻擊"
                         : "這不是敵人");
+                    return;
                 }
-                else
-                {
-                    ReportAttackFeedback("未瞄準目標");
-                }
+
+                ReportAttackFeedback("未瞄準目標");
                 return;
             }
 
-            EnemyHealth enemy =
-                hit.collider.GetComponentInParent<EnemyHealth>();
+            EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
 
             if (enemy == null)
             {
+                Debug.Log("[CombatDebug] 射線命中：" + hit.collider.name +
+                    " | 所屬物件：" + hit.collider.transform.root.name +
+                    " | 距離：" + hit.distance.ToString("0.0"));
                 ReportAttackFeedback("這不是敵人");
                 return;
             }
 
-            if (enemy.GetComponent<BossController>() != null &&
-                !specialGunEquipped)
+            if (enemy.GetComponent<BossController>() != null && !usingSpecialGun)
             {
                 ReportAttackFeedback("需要特殊槍枝才能攻擊熊王");
                 return;
             }
 
             int damage = gun
-                ? (specialGunEquipped
-                    ? specialGunDamage
-                    : gunDamage)
+                ? (usingSpecialGun ? specialGunDamage : gunDamage)
                 : punchDamage;
 
             enemy.TakeDamage(damage);
+            Debug.Log("[CombatDebug] 命中：" + enemy.name +
+                " | 傷害：" + damage +
+                " | 剩餘 HP：" + enemy.CurrentHealth + "/" + enemy.maxHealth);
             ReportAttackFeedback("命中敵人！");
         }
 
