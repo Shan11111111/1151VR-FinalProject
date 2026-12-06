@@ -57,6 +57,7 @@ namespace ForestAdventure
         private void Awake()
         {
             Time.timeScale = 0f;
+            Debug.Log("[GameUI] Awake：顯示開始畫面並暫停遊戲");
 
             if (startPanel != null)
                 startPanel.SetActive(true);
@@ -163,6 +164,8 @@ namespace ForestAdventure
             isPaused = false;
             gameEnded = false;
 
+            // 必須先恢復遊戲並解鎖玩家，再載入 Additive Scene。
+            // 否則 LevelSceneManager 會記住 Locked=true，載入後再次鎖住玩家。
             Time.timeScale = 1f;
 
             if (startPanel != null)
@@ -180,8 +183,15 @@ namespace ForestAdventure
             SetPlayerControls(true);
             SetCursorVisible(false);
 
-            PlaySound(startSound);
+            Debug.Log($"[GameUI] StartGame 已啟動 | Locked={playerController?.Locked} | TimeScale={Time.timeScale}");
 
+            LevelSceneManager levelManager = FindFirstObjectByType<LevelSceneManager>();
+            if (levelManager != null)
+                levelManager.BeginGame();
+            else
+                Debug.LogWarning("[GameUI] 找不到 LevelSceneManager，無法載入第一關");
+
+            PlaySound(startSound);
             UpdateHUD();
 
             Debug.Log("[GameUI] 遊戲開始");
@@ -205,7 +215,7 @@ namespace ForestAdventure
             SelectButton(resumeButton);
             PlaySound(pauseSound);
 
-            Debug.Log("[GameUI] 遊戲暫停");
+            Debug.LogWarning($"[GameUI] 遊戲暫停 | TimeScale={Time.timeScale}\n{System.Environment.StackTrace}");
         }
 
         public void ResumeGame()
@@ -225,7 +235,7 @@ namespace ForestAdventure
 
             PlaySound(clickSound);
 
-            Debug.Log("[GameUI] 繼續遊戲");
+            Debug.Log($"[GameUI] 繼續遊戲 | TimeScale={Time.timeScale}");
         }
 
         public void RestartGame()
@@ -309,9 +319,7 @@ namespace ForestAdventure
                     SelectButton(buttons[0]);
             }
 
-            Debug.Log(
-                won ? "[GameUI] 遊戲勝利" : "[GameUI] 遊戲失敗"
-            );
+            Debug.LogWarning($"[GameUI] 遊戲結束：{phase} | TimeScale={Time.timeScale}\n{System.Environment.StackTrace}");
         }
 
         private void UpdateHUD()

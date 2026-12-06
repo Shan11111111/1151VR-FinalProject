@@ -22,6 +22,11 @@ namespace ForestAdventure
         public bool vrMode = true;
         public TMP_Text vrInteractionText;
 
+        [Header("Attack Result UI (HUDPanel)")]
+        public TMP_Text attackFeedbackText;
+        [Min(0.1f)] public float attackFeedbackSeconds = 1.2f;
+        private float attackFeedbackHideAt;
+
         [Header("Detection")]
         public float senseRange = 80f;
         public float pickupRange = 3f;
@@ -76,20 +81,51 @@ namespace ForestAdventure
                 aimCamera = GetComponentInChildren<Camera>();
         }
 
+        private void OnEnable()
+        {
+            if (combat == null)
+                combat = GetComponent<PlayerCombat>();
+            if (combat != null)
+                combat.AttackFeedback += ShowAttackFeedback;
+        }
+
+        private void ShowAttackFeedback(string message)
+        {
+            if (attackFeedbackText == null)
+                return;
+            attackFeedbackText.text = message;
+            attackFeedbackText.enabled = true;
+            attackFeedbackText.gameObject.SetActive(true);
+            attackFeedbackHideAt = Time.unscaledTime + attackFeedbackSeconds;
+        }
+
         private void Start()
         {
+            if (attackFeedbackText != null)
+                attackFeedbackText.gameObject.SetActive(false);
             ClearStatus();
             UpdateVRText();
         }
 
         private void OnDisable()
         {
+            if (combat != null)
+                combat.AttackFeedback -= ShowAttackFeedback;
+            if (attackFeedbackText != null)
+                attackFeedbackText.gameObject.SetActive(false);
             if (vrInteractionText != null)
                 vrInteractionText.enabled = false;
         }
 
         private void Update()
         {
+            if (attackFeedbackText != null &&
+                attackFeedbackText.gameObject.activeSelf &&
+                Time.unscaledTime >= attackFeedbackHideAt)
+            {
+                attackFeedbackText.gameObject.SetActive(false);
+            }
+
             if (Time.timeScale <= 0f)
             {
                 if (!showWhenPaused)
@@ -131,7 +167,7 @@ namespace ForestAdventure
             }
 
             UpdateAimState();
-            UpdateAttackFeedback();
+            // 攻擊提示由 PlayerCombat 真正的攻擊結果推送。
 
             if (actionTimer > 0f)
             {
@@ -309,56 +345,6 @@ namespace ForestAdventure
 
                 statusColor = Color.yellow;
             }
-        }
-
-        // 攻擊時的短暫反饋
-        private void UpdateAttackFeedback()
-        {
-            bool attackPressed = false;
-
-            if (Mouse.current != null)
-            {
-                attackPressed |=
-                    Mouse.current.leftButton
-                        .wasPressedThisFrame;
-            }
-
-            if (Keyboard.current != null)
-            {
-                attackPressed |=
-                    Keyboard.current.spaceKey
-                        .wasPressedThisFrame;
-            }
-
-            if (Gamepad.current != null)
-            {
-                attackPressed |=
-                    Gamepad.current.rightTrigger
-                        .wasPressedThisFrame;
-            }
-
-            if (!attackPressed)
-                return;
-
-            switch (currentAimState)
-            {
-                case AimState.EnemyInRange:
-                    actionText = "已發出攻擊";
-                    break;
-
-                case AimState.EnemyTooFar:
-                    actionText = "目前無法造成傷害";
-                    break;
-
-                default:
-                    actionText = "";
-                    break;
-            }
-
-            actionTimer =
-                string.IsNullOrEmpty(actionText)
-                    ? 0f
-                    : 0.8f;
         }
 
         private float GetCurrentAttackRange()

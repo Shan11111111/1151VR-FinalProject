@@ -115,7 +115,7 @@ Texture2D:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: KAIU Atlas
+  m_Name: KAIU SDF Atlas
   m_ImageContentsHash:
     serializedVersion: 2
     Hash: 00000000000000000000000000000000
@@ -175,21 +175,21 @@ MonoBehaviour:
     m_PointSize: 90
     m_Scale: 1
     m_UnitsPerEM: 1024
-    m_LineHeight: 107.92969
-    m_AscentLine: 72.07031
-    m_CapLine: 63
-    m_MeanLine: 42
+    m_LineHeight: 2408.0312
+    m_AscentLine: 1607.9688
+    m_CapLine: 1405
+    m_MeanLine: 918
     m_Baseline: 0
-    m_DescentLine: -17.929688
-    m_SuperscriptOffset: 72.07031
+    m_DescentLine: -400.03125
+    m_SuperscriptOffset: 1607.9688
     m_SuperscriptSize: 0.5
-    m_SubscriptOffset: -17.929688
+    m_SubscriptOffset: -400.03125
     m_SubscriptSize: 0.5
-    m_UnderlineOffset: -11.865234
-    m_UnderlineThickness: 4.3945312
-    m_StrikethroughOffset: 16.8
-    m_StrikethroughThickness: 4.3945312
-    m_TabWidth: 45
+    m_UnderlineOffset: -264.72656
+    m_UnderlineThickness: 98.046875
+    m_StrikethroughOffset: 367.2
+    m_StrikethroughThickness: 98.046875
+    m_TabWidth: 1004
   m_Material: {fileID: -8510280497390938210}
   m_SourceFontFileGUID: 21b56081698ce724fafda5ac864a0dbb
   m_CreationSettings:
@@ -197,7 +197,7 @@ MonoBehaviour:
     sourceFontFileGUID: 21b56081698ce724fafda5ac864a0dbb
     faceIndex: 0
     pointSizeSamplingMode: 0
-    pointSize: 90
+    pointSize: 2008
     padding: 9
     paddingMode: 2
     packingMode: 0
@@ -205,7 +205,7 @@ MonoBehaviour:
     atlasHeight: 1024
     characterSetSelectionMode: 7
     characterSequence: 
-    referencedFontAssetGUID: 
+    referencedFontAssetGUID: f7cc3639f6367544cbc0dda4bc35fcf0
     referencedTextAssetGUID: 
     fontStyle: 0
     fontStyleModifier: 0
@@ -220,7 +220,7 @@ MonoBehaviour:
   m_AtlasTextures:
   - {fileID: -1308198756512011405}
   m_AtlasTextureIndex: 0
-  m_IsMultiAtlasTexturesEnabled: 0
+  m_IsMultiAtlasTexturesEnabled: 1
   m_GetFontFeatures: 1
   m_ClearDynamicDataOnBuild: 1
   m_AtlasWidth: 1024
