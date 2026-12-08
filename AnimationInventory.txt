@@ -1,0 +1,264 @@
+﻿森林冒險 Animation Inventory
+================================
+
+【玩家手部】1 個 Clip
+Player_wakeup | 3.00 秒 | 非循環
+    Assets/Level1/Player/Animation/Player_wakeup.anim
+
+【鹿】4 個 Clip
+Deer_001_idle | 11.00 秒 | 循環
+    Assets/Level2/Deer/Model/Deer_001.fbx
+Deer_001_run | 0.80 秒 | 循環
+    Assets/Level2/Deer/Animation/Deer_001_run.anim
+Deer_001_run | 0.80 秒 | 循環
+    Assets/Level2/Deer/Model/Deer_001.fbx
+Deer_001_walk | 1.00 秒 | 循環
+    Assets/Level2/Deer/Model/Deer_001.fbx
+
+【老虎】5 個 Clip
+Tiger_001_idle | 2.07 秒 | 循環
+    Assets/Level2/Tiger/Model/Tiger_001 1.fbx
+Tiger_001_idle_rare | 8.77 秒 | 循環
+    Assets/Level2/Tiger/Model/Tiger_001 1.fbx
+Tiger_001_run | 0.63 秒 | 循環
+    Assets/Level2/Tiger/Animation/Tiger_001_run.anim
+Tiger_001_run | 0.63 秒 | 循環
+    Assets/Level2/Tiger/Model/Tiger_001 1.fbx
+Tiger_001_walk | 1.00 秒 | 循環
+    Assets/Level2/Tiger/Model/Tiger_001 1.fbx
+
+【馬】5 個 Clip
+Horse_001_eat | 4.27 秒 | 循環
+    Assets/Level2/Horse/Model/Horse_001.fbx
+Horse_001_idle | 7.97 秒 | 循環
+    Assets/Level2/Horse/Model/Horse_001.fbx
+Horse_001_run | 0.80 秒 | 循環
+    Assets/Level2/Horse/Animation/Horse_001_run.anim
+Horse_001_run | 0.80 秒 | 循環
+    Assets/Level2/Horse/Model/Horse_001.fbx
+Horse_001_walk | 1.43 秒 | 循環
+    Assets/Level2/Horse/Model/Horse_001.fbx
+
+【熊王】4 個 Clip
+Bear_Death | 3.20 秒 | 非循環
+    Assets/Level3/Bear/Animator/Death_Animator/Bear_Death 1.fbx
+Bear_RunForward (1) | 0.75 秒 | 循環
+    Assets/Level3/Bear/Animator/Run_Animator/Bear_RunForward.fbx
+Bear_RunForward | 0.75 秒 | 循環
+    Assets/Level3/Bear/Animator/Run_Animator/Bear_RunForward.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Level3/Bear/Animator/Death_Animator/Bear_Death 1.fbx
+
+【其他動畫】105 個 Clip
+_Ref_Pose | 0.03 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/ARs/SK_AR_01.fbx
+A_FP_PCH_Aim_Idle | 13.33 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/_Common/A_FP_PCH_Aim_Idle.fbx
+A_FP_PCH_Aim_In_Transition | 0.50 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/_Common/A_FP_PCH_Aim_In_Transition.fbx
+A_FP_PCH_Aim_Out_Transition | 0.70 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/_Common/A_FP_PCH_Aim_Out_Transition.fbx
+A_FP_PCH_Aim_Walk_F | 4.00 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/_Common/A_FP_PCH_Aim_Walk_F.fbx
+A_FP_PCH_Aim_Walk_F_Additive | 4.00 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/_Common/A_FP_PCH_Aim_Walk_F_Additive.anim
+A_FP_PCH_AR_01_Aim_Pose | 0.03 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/ARs/A_FP_PCH_AR_01_Aim_Pose.fbx
+A_FP_PCH_AR_01_Holster | 0.77 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/ARs/A_FP_PCH_AR_01_Holster.fbx
+A_FP_PCH_AR_01_Idle_Pose | 0.03 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/ARs/A_FP_PCH_AR_01_Idle_Pose.fbx
+A_FP_PCH_AR_01_Inspect | 4.97 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/ARs/A_FP_PCH_AR_01_Inspect.fbx
+A_FP_PCH_AR_01_Reload | 2.67 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/ARs/A_FP_PCH_AR_01_Reload.fbx
+A_FP_PCH_AR_01_Reload_Empty | 3.43 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/ARs/A_FP_PCH_AR_01_Reload_Empty.fbx
+A_FP_PCH_AR_01_Unholster | 0.97 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/ARs/A_FP_PCH_AR_01_Unholster.fbx
+A_FP_PCH_AR_Aim_Fire | 0.83 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/ARs/A_FP_PCH_AR_Aim_Fire.fbx
+A_FP_PCH_AR_Aim_Fire_Empty | 0.83 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/ARs/A_FP_PCH_AR_Aim_Fire_Empty.fbx
+A_FP_PCH_AR_Fire | 0.83 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/ARs/A_FP_PCH_AR_Fire.fbx
+A_FP_PCH_Fire_Empty | 0.83 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/_Common/A_FP_PCH_Fire_Empty.fbx
+A_FP_PCH_Fire_Empty | 0.83 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/ARs/A_FP_PCH_Fire_Empty.fbx
+A_FP_PCH_Handgun_Aim_Fire | 0.73 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/Handguns/A_FP_PCH_Handgun_Aim_Fire.fbx
+A_FP_PCH_Handgun_Aim_Pose | 0.73 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/Handguns/A_FP_PCH_Handgun_Aim_Pose.fbx
+A_FP_PCH_Handgun_Fire | 0.73 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/Handguns/A_FP_PCH_Handgun_Fire.fbx
+A_FP_PCH_Handgun_Holster | 0.77 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/Handguns/A_FP_PCH_Handgun_Holster.fbx
+A_FP_PCH_Handgun_Idle_Pose | 0.03 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/Handguns/A_FP_PCH_Handgun_Idle_Pose.fbx
+A_FP_PCH_Handgun_Inspect | 4.97 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/Handguns/A_FP_PCH_Handgun_Inspect.fbx
+A_FP_PCH_Handgun_Reload | 2.23 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/Handguns/A_FP_PCH_Handgun_Reload.fbx
+A_FP_PCH_Handgun_Reload_Empty | 2.73 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/Handguns/A_FP_PCH_Handgun_Reload_Empty.fbx
+A_FP_PCH_Handgun_Run_01 | 13.33 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/Handguns/A_FP_PCH_Handgun_Run_01.fbx
+A_FP_PCH_Handgun_Run_01_Additive | 13.33 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/Handguns/A_FP_PCH_Handgun_Run_01_Additive.anim
+A_FP_PCH_Handgun_Unholster | 0.93 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/Handguns/A_FP_PCH_Handgun_Unholster.fbx
+A_FP_PCH_Idle | 13.33 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/_Common/A_FP_PCH_Idle.fbx
+A_FP_PCH_Run_01 | 13.33 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/_Common/A_FP_PCH_Run_01.fbx
+A_FP_PCH_Run_02 | 13.33 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/_Common/A_FP_PCH_Run_02.fbx
+A_FP_PCH_Run_02_Additive | 13.33 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/_Common/A_FP_PCH_Run_02_Additive.anim
+A_FP_PCH_Walk_F | 4.00 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/_Common/A_FP_PCH_Walk_F.fbx
+A_FP_PCH_Walk_F_Additive | 4.00 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Character/_Common/A_FP_PCH_Walk_F_Additive.anim
+A_FP_WEP_AR_01_Reload | 2.67 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/ARs/SK_AR_01.fbx
+A_FP_WEP_AR_01_Reload_Empty | 3.43 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/ARs/SK_AR_01.fbx
+A_FP_WEP_Handgun_03_Reload | 2.23 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/Handguns/SK_Handgun_03.fbx
+A_FP_WEP_Handgun_03_Reload_Empty | 2.73 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/Handguns/SK_Handgun_03.fbx
+A_Target_Down | 0.13 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Demo/Target/A_Target_Down.anim
+A_Target_Down | 0.13 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Environment/Objects/Target/SK_Target.fbx
+A_Target_Pose | 0.03 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Environment/Objects/Target/SK_Target.fbx
+A_Target_Up | 0.42 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Animations/Demo/Target/A_Target_Up.anim
+A_Target_Up | 0.60 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Environment/Objects/Target/SK_Target.fbx
+A_TP_WEP_AR_01_Reload | 2.67 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/ARs/SK_AR_01.fbx
+A_TP_WEP_AR_01_Reload_Empty | 3.43 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/ARs/SK_AR_01.fbx
+A_TP_WEP_Handgun_03_Reload | 2.23 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/Handguns/SK_Handgun_03.fbx
+A_TP_WEP_Handgun_03_Reload_Empty | 2.73 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/Handguns/SK_Handgun_03.fbx
+A_WEP_AR_01_Fire | 0.60 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/ARs/SK_AR_01.fbx
+A_WEP_Handgun_03_Fire | 0.83 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/Handguns/SK_Handgun_03.fbx
+A_WEP_Handgun_03_Reference | 0.03 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/Handguns/SK_Handgun_03.fbx
+A_WEP_Handgun_03_Slide_Back_Pose | 0.03 秒 | 循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/Handguns/SK_Handgun_03.fbx
+Attack01 | 0.83 秒 | 循環
+    Assets/Level1/DogKnight/Animations/Attack01.anim
+Attack02 | 0.83 秒 | 循環
+    Assets/Level1/DogKnight/Animations/Attack02.anim
+Bear_Attack1 | 1.13 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Attack1.fbx
+Bear_Attack2 | 1.13 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Attack2.fbx
+Bear_Attack3 | 1.27 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Attack3.fbx
+Bear_Attack5 | 1.40 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Attack5.fbx
+Bear_Buff | 1.50 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Buff.fbx
+Bear_Death | 3.20 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Death.fbx
+Bear_Eat | 4.80 秒 | 循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Eat.fbx
+Bear_GetHitFromFront | 1.07 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_GetHitFromFront.fbx
+Bear_Idle | 2.13 秒 | 循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Idle.fbx
+Bear_IdleCombat | 2.00 秒 | 循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_IdleCombat.fbx
+Bear_Jump | 1.07 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Jump.fbx
+Bear_Jump_Notransform | 1.07 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Jump.fbx
+Bear_RunBackward | 0.75 秒 | 循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_RunBackward.fbx
+Bear_RunForward | 0.75 秒 | 循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_RunForward 1.fbx
+Bear_Sit | 2.03 秒 | 循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Sit.fbx
+Bear_Sleep | 2.00 秒 | 循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Sleep.fbx
+Bear_StunnedLoop | 2.13 秒 | 循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_StunnedLoop.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Attack1.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Attack2.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Attack3.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Attack5.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Buff.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Death.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Eat.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_GetHitFromFront.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Jump.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_RunBackward.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_RunForward 1.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_WalkBackward.fbx
+Bear_tpose | 0.03 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_WalkForward.fbx
+Bear_tpose | 0.07 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Idle.fbx
+Bear_tpose | 0.07 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_IdleCombat.fbx
+Bear_tpose | 0.07 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Sit.fbx
+Bear_tpose | 0.07 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_Sleep.fbx
+Bear_tpose | 0.07 秒 | 非循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_StunnedLoop.fbx
+Bear_WalkBackward | 1.60 秒 | 循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_WalkBackward.fbx
+Bear_WalkForward | 1.60 秒 | 循環
+    Assets/Blink/Art/Animals/Stylized/Bear/Bear_Animations/Bear_WalkForward.fbx
+Death_to_Gem | 1.00 秒 | 非循環
+    Assets/effect animation/Gem/Death_Animation/Death_to_Gem.anim
+Defend | 1.00 秒 | 循環
+    Assets/Level1/DogKnight/Animations/Defend.anim
+Die | 1.17 秒 | 非循環
+    Assets/Level1/DogKnight/Animations/Die.anim
+DieRecover | 1.17 秒 | 非循環
+    Assets/Level1/DogKnight/Animations/DieRecover.anim
+Dizzy | 1.67 秒 | 循環
+    Assets/Level1/DogKnight/Animations/Dizzy.anim
+GetHit | 0.83 秒 | 循環
+    Assets/Level1/DogKnight/Animations/GetHit.anim
+Idle_Battle | 1.00 秒 | 循環
+    Assets/Level1/DogKnight/Animations/Idle_Battle.anim
+RunForwardBattle | 0.80 秒 | 循環
+    Assets/Level1/DogKnight/Animations/RunForwardBattle.anim
+Scene | 10.38 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Environment/Objects/Lamps/SM_Lamp_001.fbx
+Scene | 10.38 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Environment/Objects/Sand Bags/SM_Sandbag.fbx
+Scene | 10.38 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Environment/Objects/Signs/SM_Sign_Arrow.fbx
+Scene | 3.43 秒 | 非循環
+    Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Meshes/Weapons/ARs/SM_AR_01_Scope_Default.fbx
+WalkForwardBattle | 1.00 秒 | 循環
+    Assets/Level1/DogKnight/Animations/WalkForwardBattle.anim
+Weapon_pickup | 1.00 秒 | 非循環
+    Assets/Level1/Weapon/Weapon_piclup_animation/Weapon_pickup.anim
+
+總共找到：124 個 Animation Clip

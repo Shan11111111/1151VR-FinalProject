@@ -272,6 +272,7 @@ namespace ForestAdventure
             {
                 gunEquipped = !gunEquipped;
                 UpdateWeaponAnimationState();
+                PlayWeaponSwitchSound();
                 return;
             }
 
@@ -291,6 +292,13 @@ namespace ForestAdventure
             }
 
             UpdateWeaponAnimationState();
+            PlayWeaponSwitchSound();
+        }
+
+        private void PlayWeaponSwitchSound()
+        {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.ButtonClick();
         }
 
         public void AddReserveAmmo(int amount)
@@ -323,6 +331,10 @@ namespace ForestAdventure
         private IEnumerator ReloadAnimation()
         {
             isReloading = true;
+
+            // 只有真正開始裝填時播放一次音效
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.ReloadSound();
 
             // 避免與上一個拳擊或後座力動作同時控制槍枝。
             if (visualMotion != null)
@@ -389,7 +401,12 @@ namespace ForestAdventure
                 StartWeaponMotion(shootRecoilAngle, shootRecoilDuration);
 
                 if (AudioManager.Instance != null)
-                    AudioManager.Instance.Shoot();
+                {
+                    if (usingSpecialGun)
+                        AudioManager.Instance.SpecialShoot();
+                    else
+                        AudioManager.Instance.Shoot();
+                }
             }
             else
             {

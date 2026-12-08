@@ -4243,6 +4243,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Deer_001 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 752456f2221cd454392ea9608e3a45ca, type: 2}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -4262,6 +4270,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 16605060}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2133777362}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &16605056 stripped
 GameObject:
@@ -4288,6 +4299,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &16605059
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4319,6 +4333,11 @@ MonoBehaviour:
   huntRadius: 8
   speed: 2.5
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &16769076
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6203,78 +6222,89 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.3797612
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.y
       value: 10.000001
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.z
       value: 7.1288757
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_Name
-      value: Tiger_001 (6)
+      value: Tiger_001 1 (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d314cbefe748f794193cad021afd0b3c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1620997814}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 303483458}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1620997814}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 25396796}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 25396795}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 25396797}
-  m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1900356785}
+  m_SourcePrefab: {fileID: 100100000, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
 --- !u!1 &25396793 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 25396792}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &25396794 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 25396792}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &25396795
@@ -6292,6 +6322,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &25396796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6323,6 +6356,11 @@ MonoBehaviour:
   huntRadius: 10
   speed: 3.5
   detectionRange: 12
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &26217021
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10874,6 +10912,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Horse_001 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4bc33e0d04fc4b74180ca4154d5d5a45, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -10893,6 +10939,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 41731080}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1458574590}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &41731076 stripped
 GameObject:
@@ -10919,6 +10968,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &41731079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10950,6 +11002,11 @@ MonoBehaviour:
   huntRadius: 12
   speed: 2
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &41842933
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14259,6 +14316,80 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5515863161309051127, guid: 5fefc0dfb09c11f4f8e6f283b9e9aa33, type: 3}
   m_PrefabInstance: {fileID: 58586552}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &59013017
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1223612785}
+    m_Modifications:
+    - target: {fileID: 8948403228110559929, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_Name
+      value: Bullet
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+--- !u!4 &59013018 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+  m_PrefabInstance: {fileID: 59013017}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &59654187
 PrefabInstance:
@@ -25214,7 +25345,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 98510637}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -25276,7 +25407,8 @@ Transform:
   m_LocalPosition: {x: 9.07, y: 12.258, z: -34.58}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 589618328}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &98617367
@@ -27754,6 +27886,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 107497336}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &107586096 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+  m_PrefabInstance: {fileID: 580799100}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &107669313
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28473,6 +28610,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 110199784}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &110598370 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+  m_PrefabInstance: {fileID: 118258497}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &111037595
 PrefabInstance:
@@ -30926,6 +31068,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Deer_001 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 752456f2221cd454392ea9608e3a45ca, type: 2}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -30945,6 +31095,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 118258502}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 118258503}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &118258498 stripped
 GameObject:
@@ -30971,6 +31124,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &118258501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31002,6 +31158,30 @@ MonoBehaviour:
   huntRadius: 8
   speed: 2.5
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &118258503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 118258498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 110598370}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &118273959
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32386,6 +32566,80 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 121901931}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &122204538
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 356706907}
+    m_Modifications:
+    - target: {fileID: 8948403228110559929, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_Name
+      value: Bullet
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+--- !u!4 &122204539 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+  m_PrefabInstance: {fileID: 122204538}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &123463406
 PrefabInstance:
@@ -34973,6 +35227,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 130362604}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &130420930 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+  m_PrefabInstance: {fileID: 553072854}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &130462631
 PrefabInstance:
@@ -42730,6 +42989,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Deer_001 (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 752456f2221cd454392ea9608e3a45ca, type: 2}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -42749,6 +43016,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 157624819}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 852056881}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &157624815 stripped
 GameObject:
@@ -42775,6 +43045,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &157624818
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42806,6 +43079,11 @@ MonoBehaviour:
   huntRadius: 8
   speed: 2.5
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &157692143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62140,7 +62418,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 220991286}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -62199,10 +62477,11 @@ Transform:
   m_GameObject: {fileID: 220991286}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.08, y: 10.84, z: 0.98}
+  m_LocalPosition: {x: -6.511, y: 10.463, z: 1.263}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 542095156}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &221099411
@@ -79866,6 +80145,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Deer_001 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 752456f2221cd454392ea9608e3a45ca, type: 2}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -79885,6 +80172,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 287882988}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1848667639}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &287882984 stripped
 GameObject:
@@ -79911,6 +80201,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &287882987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79942,6 +80235,11 @@ MonoBehaviour:
   huntRadius: 8
   speed: 2.5
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &287955169
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -84945,6 +85243,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 303820005}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &303842847 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+  m_PrefabInstance: {fileID: 1417025025}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &303990272
 PrefabInstance:
@@ -93429,6 +93732,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Horse_001 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4bc33e0d04fc4b74180ca4154d5d5a45, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -93448,6 +93759,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 333020996}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 762088641}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &333020992 stripped
 GameObject:
@@ -93474,6 +93788,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &333020995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93505,6 +93822,11 @@ MonoBehaviour:
   huntRadius: 12
   speed: 2
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &333562708
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -100858,7 +101180,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 356706902}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -100920,7 +101242,8 @@ Transform:
   m_LocalPosition: {x: 7.29, y: 10.84, z: -4.39}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 122204539}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &356834731
@@ -122692,6 +123015,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 421386503}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &422282685 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+  m_PrefabInstance: {fileID: 509505932}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &422308036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -133912,7 +134240,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 456085190}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -133974,7 +134302,8 @@ Transform:
   m_LocalPosition: {x: -4.97, y: 10.84, z: -4.39}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 621418338}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &456201217
@@ -149773,6 +150102,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Horse_001 (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4bc33e0d04fc4b74180ca4154d5d5a45, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -149792,6 +150129,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 509505937}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 509505938}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &509505933 stripped
 GameObject:
@@ -149818,6 +150158,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &509505936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149849,6 +150192,30 @@ MonoBehaviour:
   huntRadius: 12
   speed: 2
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &509505938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509505933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 422282685}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &509846361
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -158366,6 +158733,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 541192585}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &541228243 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+  m_PrefabInstance: {fileID: 979504413}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &541238182
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -158835,6 +159207,80 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 541754214}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &542095155
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 220991291}
+    m_Modifications:
+    - target: {fileID: 8948403228110559929, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_Name
+      value: Bullet
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+--- !u!4 &542095156 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+  m_PrefabInstance: {fileID: 542095155}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &542417819
 PrefabInstance:
@@ -162511,6 +162957,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Deer_001 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 752456f2221cd454392ea9608e3a45ca, type: 2}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -162530,6 +162984,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 553072859}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 553072860}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &553072855 stripped
 GameObject:
@@ -162556,6 +163013,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &553072858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162587,6 +163047,35 @@ MonoBehaviour:
   huntRadius: 8
   speed: 2.5
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &553072860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553072855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 130420930}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
+--- !u!95 &553126800 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+  m_PrefabInstance: {fileID: 1436547356}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &553185323
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -170953,6 +171442,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Horse_001 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4bc33e0d04fc4b74180ca4154d5d5a45, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -170972,6 +171469,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 580799105}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 580799106}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &580799101 stripped
 GameObject:
@@ -170998,6 +171498,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &580799104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171029,6 +171532,30 @@ MonoBehaviour:
   huntRadius: 12
   speed: 2
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &580799106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 580799101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 107586096}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &581265408
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -174203,6 +174730,80 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 589271797}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &589618327
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 98510642}
+    m_Modifications:
+    - target: {fileID: 8948403228110559929, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_Name
+      value: Bullet
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+--- !u!4 &589618328 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+  m_PrefabInstance: {fileID: 589618327}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &589645351
 PrefabInstance:
@@ -185549,6 +186150,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3766518321494871007, guid: 362fbd4477668ab4a956faef2e191ccf, type: 3}
   m_PrefabInstance: {fileID: 620805011}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &621418337
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 456085195}
+    m_Modifications:
+    - target: {fileID: 8948403228110559929, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_Name
+      value: Bullet
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+--- !u!4 &621418338 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+  m_PrefabInstance: {fileID: 621418337}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &621670267
 GameObject:
   m_ObjectHideFlags: 0
@@ -196093,78 +196768,89 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.9304008
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.y
       value: 10.000003
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.z
       value: 9.43392
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_Name
-      value: Tiger_001 (1)
+      value: Tiger_001 1 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d314cbefe748f794193cad021afd0b3c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 683223954}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 571600182}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 683223954}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 653133448}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 653133447}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 653133449}
-  m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1024895934}
+  m_SourcePrefab: {fileID: 100100000, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
 --- !u!1 &653133445 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 653133444}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &653133446 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 653133444}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &653133447
@@ -196182,6 +196868,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &653133448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196213,6 +196902,11 @@ MonoBehaviour:
   huntRadius: 10
   speed: 3.5
   detectionRange: 12
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &653154285
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -208271,6 +208965,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 696325787}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &696669623 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+  m_PrefabInstance: {fileID: 1167469121}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &696942398
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -208405,6 +209104,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Horse_001
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4bc33e0d04fc4b74180ca4154d5d5a45, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -208424,6 +209131,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 696998550}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2121212817}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &696998546 stripped
 GameObject:
@@ -208450,6 +209160,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &696998549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208481,6 +209194,11 @@ MonoBehaviour:
   huntRadius: 12
   speed: 2
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &697324506
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -218994,6 +219712,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 729996002}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &730093861 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+  m_PrefabInstance: {fileID: 883516506}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &730222023
 PrefabInstance:
@@ -229984,6 +230707,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3766518321494871007, guid: 362fbd4477668ab4a956faef2e191ccf, type: 3}
   m_PrefabInstance: {fileID: 761536161}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &762088640 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+  m_PrefabInstance: {fileID: 333020991}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &762088641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333020992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 762088640}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &763685686
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -257119,6 +257866,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 852023465}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &852056880 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+  m_PrefabInstance: {fileID: 157624814}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &852056881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 157624815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 852056880}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &852464927
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -266450,6 +267221,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Horse_001 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4bc33e0d04fc4b74180ca4154d5d5a45, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -266469,6 +267248,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 883516511}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 883516512}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &883516507 stripped
 GameObject:
@@ -266495,6 +267277,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &883516510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -266526,6 +267311,30 @@ MonoBehaviour:
   huntRadius: 12
   speed: 2
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &883516512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883516507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 730093861}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &883568853
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -269409,6 +270218,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Horse_001 (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4bc33e0d04fc4b74180ca4154d5d5a45, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -269428,6 +270245,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 892979536}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 945427340}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &892979532 stripped
 GameObject:
@@ -269454,6 +270274,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &892979535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269485,6 +270308,11 @@ MonoBehaviour:
   huntRadius: 12
   speed: 2
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &893355544
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -272323,6 +273151,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6987928883966674464, guid: 3f8eda438d8aeab4d9223c5b53f5ef62, type: 3}
   m_PrefabInstance: {fileID: 902858495}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &903642937 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+  m_PrefabInstance: {fileID: 2031493733}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &904303527
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -272886,6 +273719,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 906267374}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &906843418 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+  m_PrefabInstance: {fileID: 1338700774}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &906963327
 PrefabInstance:
@@ -284168,6 +285006,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 945427159}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &945427339 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+  m_PrefabInstance: {fileID: 892979531}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &945427340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 892979532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 945427339}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &945514145
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -295385,78 +296247,89 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.4567285
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.y
       value: 9.999998
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.z
       value: 4.8296275
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_Name
-      value: Tiger_001 (8)
+      value: Tiger_001 1 (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d314cbefe748f794193cad021afd0b3c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1066040220}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1175974833}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 979504417}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 979504416}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 979504418}
-  m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 979504419}
+  m_SourcePrefab: {fileID: 100100000, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
 --- !u!1 &979504414 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 979504413}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &979504415 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 979504413}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &979504416
@@ -295474,6 +296347,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &979504417
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -295505,6 +296381,30 @@ MonoBehaviour:
   huntRadius: 10
   speed: 3.5
   detectionRange: 12
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &979504419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979504414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 541228243}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &979966323
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -308300,6 +309200,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4454668921102459321, guid: cdafd6d66f108e740a95731699638c87, type: 3}
   m_PrefabInstance: {fileID: 1024692571}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1024895933 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+  m_PrefabInstance: {fileID: 653133444}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1024895934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653133445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1024895933}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1025262931
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -350908,78 +351832,89 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.5184348
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.y
       value: 9.999999
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.z
       value: 12.021588
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_Name
-      value: Tiger_001 (10)
+      value: Tiger_001 1 (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d314cbefe748f794193cad021afd0b3c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2129344595}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1003076423}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2129344595}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1167469125}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1167469124}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1167469126}
-  m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1167469127}
+  m_SourcePrefab: {fileID: 100100000, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
 --- !u!1 &1167469122 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1167469121}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1167469123 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1167469121}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1167469124
@@ -350997,6 +351932,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1167469125
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -351028,6 +351966,30 @@ MonoBehaviour:
   huntRadius: 10
   speed: 3.5
   detectionRange: 12
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &1167469127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167469122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 696669623}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1167564500
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -352656,6 +353618,80 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5515863161309051127, guid: 5fefc0dfb09c11f4f8e6f283b9e9aa33, type: 3}
   m_PrefabInstance: {fileID: 1170945896}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1171047583
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1883678772}
+    m_Modifications:
+    - target: {fileID: 8948403228110559929, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_Name
+      value: Bullet
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+--- !u!4 &1171047584 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9138570480567520689, guid: a2d0f5c0be188204282569703937ffde, type: 3}
+  m_PrefabInstance: {fileID: 1171047583}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1171380302
 PrefabInstance:
@@ -364840,78 +365876,89 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.6725001
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.y
       value: 9.999999
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.z
       value: 9.3708
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_Name
-      value: Tiger_001 (2)
+      value: Tiger_001 1 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d314cbefe748f794193cad021afd0b3c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1748236225}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1836966004}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1211107285}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1211107284}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1211107286}
-  m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2025905052}
+  m_SourcePrefab: {fileID: 100100000, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
 --- !u!1 &1211107282 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1211107281}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1211107283 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1211107281}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1211107284
@@ -364929,6 +365976,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1211107285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -364960,6 +366010,11 @@ MonoBehaviour:
   huntRadius: 10
   speed: 3.5
   detectionRange: 12
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &1211311018
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -368889,7 +369944,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1223612780}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -368951,7 +370006,8 @@ Transform:
   m_LocalPosition: {x: -7.08, y: 10.84, z: 9.81}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 59013018}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1223764326
@@ -402070,6 +403126,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 1328105117}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1328168345 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+  m_PrefabInstance: {fileID: 2061955736}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1328546196
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -404760,6 +405821,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Deer_001 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 752456f2221cd454392ea9608e3a45ca, type: 2}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -404779,6 +405848,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1338700779}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1338700780}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &1338700775 stripped
 GameObject:
@@ -404805,6 +405877,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1338700778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -404836,6 +405911,30 @@ MonoBehaviour:
   huntRadius: 8
   speed: 2.5
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &1338700780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338700775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 906843418}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1339173248
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -414839,6 +415938,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Deer_001 (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 752456f2221cd454392ea9608e3a45ca, type: 2}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -414858,6 +415965,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1358993159}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1394609663}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &1358993155 stripped
 GameObject:
@@ -414884,6 +415994,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1358993158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -414915,6 +416028,11 @@ MonoBehaviour:
   huntRadius: 8
   speed: 2.5
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &1359713566
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -426123,6 +427241,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 1394470796}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1394609662 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+  m_PrefabInstance: {fileID: 1358993154}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1394609663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1358993155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1394609662}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1394705599
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -433491,6 +434633,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Deer_001 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 752456f2221cd454392ea9608e3a45ca, type: 2}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -433510,6 +434660,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1417025030}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1417025031}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &1417025026 stripped
 GameObject:
@@ -433536,6 +434689,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1417025029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -433567,6 +434723,30 @@ MonoBehaviour:
   huntRadius: 8
   speed: 2.5
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &1417025031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417025026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 303842847}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1 &1417472244
 GameObject:
   m_ObjectHideFlags: 0
@@ -435106,6 +436286,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 1423451857}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1423616090 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+  m_PrefabInstance: {fileID: 1964644848}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1423816386
 PrefabInstance:
@@ -439596,78 +440781,89 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.8117518
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.y
       value: 9.999998
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.z
       value: 6.9287343
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_Name
-      value: Tiger_001 (3)
+      value: Tiger_001 1 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d314cbefe748f794193cad021afd0b3c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2064326091}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1161177675}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2064326091}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1436547360}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1436547359}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1436547361}
-  m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1436547362}
+  m_SourcePrefab: {fileID: 100100000, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
 --- !u!1 &1436547357 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1436547356}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1436547358 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1436547356}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1436547359
@@ -439685,6 +440881,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1436547360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -439716,6 +440915,30 @@ MonoBehaviour:
   huntRadius: 10
   speed: 3.5
   detectionRange: 12
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &1436547362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436547357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 553126800}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1436659656
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -445693,6 +446916,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 1458411657}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1458574589 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+  m_PrefabInstance: {fileID: 41731075}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1458574590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41731076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1458574589}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1458910525
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -456919,6 +458166,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 1499293321}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1499640235 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+  m_PrefabInstance: {fileID: 1603502389}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1499699331
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -458381,6 +459633,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Horse_001 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4bc33e0d04fc4b74180ca4154d5d5a45, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -458400,6 +459660,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1503051002}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1850163006}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &1503050998 stripped
 GameObject:
@@ -458426,6 +459689,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1503051001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -458457,6 +459723,11 @@ MonoBehaviour:
   huntRadius: 12
   speed: 2
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &1503095489
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -491467,78 +492738,89 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.4113007
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.y
       value: 10.000001
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.z
       value: 4.1177545
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_Name
-      value: Tiger_001 (4)
+      value: Tiger_001 1 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d314cbefe748f794193cad021afd0b3c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 724174487}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 932895688}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1603502393}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1603502392}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1603502394}
-  m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1603502395}
+  m_SourcePrefab: {fileID: 100100000, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
 --- !u!1 &1603502390 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1603502389}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1603502391 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1603502389}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1603502392
@@ -491556,6 +492838,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1603502393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -491587,6 +492872,30 @@ MonoBehaviour:
   huntRadius: 10
   speed: 3.5
   detectionRange: 12
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &1603502395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603502390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1499640235}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1604083125
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -519964,78 +521273,89 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.065163
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.y
       value: 9.999998
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.z
       value: 6.6369944
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_Name
-      value: Tiger_001
+      value: Tiger_001 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d314cbefe748f794193cad021afd0b3c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1406965415}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2069767938}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1698144585}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1698144584}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1698144586}
-  m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1899346526}
+  m_SourcePrefab: {fileID: 100100000, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
 --- !u!1 &1698144582 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1698144581}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1698144583 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1698144581}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1698144584
@@ -520053,6 +521373,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1698144585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -520084,6 +521407,11 @@ MonoBehaviour:
   huntRadius: 10
   speed: 3.5
   detectionRange: 12
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &1698916736
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -547467,6 +548795,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4945563664222880364, guid: 04054a3651be51d4193414f850cf6bde, type: 3}
   m_PrefabInstance: {fileID: 1794327528}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1794501826 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+  m_PrefabInstance: {fileID: 1966301291}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1794984530
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -566005,6 +567338,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 1848530201}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1848667638 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+  m_PrefabInstance: {fileID: 287882983}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1848667639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 287882984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1848667638}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1848713170
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -566663,6 +568020,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6987928883966674464, guid: 3f8eda438d8aeab4d9223c5b53f5ef62, type: 3}
   m_PrefabInstance: {fileID: 1849563259}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1850163005 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+  m_PrefabInstance: {fileID: 1503050997}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1850163006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503050998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1850163005}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1850511713
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -576344,7 +577725,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1883678767}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -576406,7 +577787,8 @@ Transform:
   m_LocalPosition: {x: 7.29, y: 12.258, z: -28.76}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1171047584}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1884211219
@@ -580901,6 +582283,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 1898899232}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1899346525 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+  m_PrefabInstance: {fileID: 1698144581}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1899346526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1698144582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1899346525}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1899561011
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -581457,6 +582863,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7449938613439987909, guid: 43999c511a596754fb989ff074c5955d, type: 3}
   m_PrefabInstance: {fileID: 1900321340}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1900356784 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+  m_PrefabInstance: {fileID: 25396792}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1900356785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 25396793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1900356784}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1900790129
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -582692,6 +584122,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1904623851}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1904623852}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1904623853}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &1904623847 stripped
 GameObject:
@@ -582749,6 +584185,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1904623851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -582767,6 +584206,52 @@ MonoBehaviour:
   huntRadius: 8
   speed: 2.5
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &1904623852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904623847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1904623853}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
+--- !u!95 &1904623853
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904623847}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+  m_Controller: {fileID: 9100000, guid: 752456f2221cd454392ea9608e3a45ca, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1904738248
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -586123,78 +587608,89 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.6635063
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.y
       value: 10
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.z
       value: 4.3540797
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_Name
-      value: Tiger_001 (7)
+      value: Tiger_001 1 (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d314cbefe748f794193cad021afd0b3c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 705650647}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1387946842}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1915688258}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1915688257}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1915688259}
-  m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1991371350}
+  m_SourcePrefab: {fileID: 100100000, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
 --- !u!1 &1915688255 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1915688254}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1915688256 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1915688254}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1915688257
@@ -586212,6 +587708,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1915688258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -586243,6 +587742,11 @@ MonoBehaviour:
   huntRadius: 10
   speed: 3.5
   detectionRange: 12
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
 --- !u!1001 &1915788625
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -601532,6 +603036,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Deer_001 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 752456f2221cd454392ea9608e3a45ca, type: 2}
+    - target: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -601551,6 +603063,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1964644853}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1964644854}
   m_SourcePrefab: {fileID: 100100000, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
 --- !u!1 &1964644849 stripped
 GameObject:
@@ -601577,6 +603092,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1964644852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -601608,6 +603126,30 @@ MonoBehaviour:
   huntRadius: 8
   speed: 2.5
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &1964644854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1964644849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1423616090}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1964761476
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -602324,78 +603866,89 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.3650832
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.y
       value: 9.999998
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalPosition.z
       value: 9.412052
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - target: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       propertyPath: m_Name
-      value: Tiger_001 (5)
+      value: Tiger_001 1 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d314cbefe748f794193cad021afd0b3c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1200679773}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 537747169}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1200679773}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1966301295}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1966301294}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1966301296}
-  m_SourcePrefab: {fileID: 100100000, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1966301297}
+  m_SourcePrefab: {fileID: 100100000, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
 --- !u!1 &1966301292 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1966301291}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1966301293 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8739604ff156c91408e3f6352de03dbc, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
   m_PrefabInstance: {fileID: 1966301291}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1966301294
@@ -602413,6 +603966,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &1966301295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -602444,6 +604000,30 @@ MonoBehaviour:
   huntRadius: 10
   speed: 3.5
   detectionRange: 12
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &1966301297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966301292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1794501826}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1967139557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -609525,6 +611105,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 1991198527}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1991371349 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+  m_PrefabInstance: {fileID: 1915688254}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1991371350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915688255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1991371349}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &1991547613
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -619040,6 +620644,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 2025810263}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &2025905051 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9c1c90a3885ab2b488d2a18541dd1778, type: 3}
+  m_PrefabInstance: {fileID: 1211107281}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2025905052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1211107282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 2025905051}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &2025985787
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -620726,6 +622354,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Horse_001 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4bc33e0d04fc4b74180ca4154d5d5a45, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -620745,6 +622381,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2031493738}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2031493739}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &2031493734 stripped
 GameObject:
@@ -620771,6 +622410,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &2031493737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -620802,6 +622444,30 @@ MonoBehaviour:
   huntRadius: 12
   speed: 2
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &2031493739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2031493734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 903642937}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &2031888567
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -629543,6 +631209,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Horse_001 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4bc33e0d04fc4b74180ca4154d5d5a45, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -629562,6 +631236,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2061955741}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2061955742}
   m_SourcePrefab: {fileID: 100100000, guid: 33246b64c1371e444b73335f655fc158, type: 3}
 --- !u!1 &2061955737 stripped
 GameObject:
@@ -629588,6 +631265,9 @@ MonoBehaviour:
   gemPrefab: {fileID: 7457437081472956403, guid: a12e152dbd9b69142b6c2d35c0d4650c, type: 3}
   gemSpawnHeight: 0.5
   destroyDelay: 0.2
+  deathAnimationSeconds: 1
+  gemAppearSeconds: 0.3
+  deathRotateAngle: 90
 --- !u!114 &2061955740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -629619,6 +631299,30 @@ MonoBehaviour:
   huntRadius: 12
   speed: 2
   detectionRange: 10
+  hitReaction: 0
+  reactionSeconds: 5
+  fleeSpeed: 5
+  chaseSpeed: 6
+  escapeDistance: 10
+--- !u!114 &2061955742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2061955737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 1328168345}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &2062117432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -647479,6 +649183,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 2121025197}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &2121212816 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 33246b64c1371e444b73335f655fc158, type: 3}
+  m_PrefabInstance: {fileID: 696998545}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2121212817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 696998546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 2121212816}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &2121396126
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -651106,6 +652834,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
   m_PrefabInstance: {fileID: 2133663452}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &2133777361 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f612768321ebc364fa742fa8bbfadb5e, type: 3}
+  m_PrefabInstance: {fileID: 16605055}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2133777362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16605056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f65c158772f914da5348b56e24a45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestAdventure.AnimalAnimationController
+  animator: {fileID: 2133777361}
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  movingThreshold: 0.08
+  runThreshold: 3
+  transitionDuration: 0.15
 --- !u!1001 &2134693651
 PrefabInstance:
   m_ObjectHideFlags: 0

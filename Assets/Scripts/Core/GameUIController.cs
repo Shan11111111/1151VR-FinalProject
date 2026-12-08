@@ -4,7 +4,6 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
 using TMPro;
 
 namespace ForestAdventure
@@ -37,11 +36,9 @@ namespace ForestAdventure
         public PlayerController playerController;
         public PlayerCombat playerCombat;
 
-        [Header("Audio")]
+        [Header("UI Audio")]
         public AudioSource sfxSource;
-        public AudioSource musicSource;
 
-        public AudioClip backgroundMusic;
         public AudioClip clickSound;
         public AudioClip startSound;
         public AudioClip pauseSound;
@@ -57,7 +54,10 @@ namespace ForestAdventure
         private void Awake()
         {
             Time.timeScale = 0f;
-            Debug.Log("[GameUI] Awake：顯示開始畫面並暫停遊戲");
+
+            Debug.Log(
+                "[GameUI] Awake：顯示開始畫面並暫停遊戲"
+            );
 
             if (startPanel != null)
                 startPanel.SetActive(true);
@@ -77,12 +77,16 @@ namespace ForestAdventure
             gm = GameManager.Instance;
 
             if (playerController == null)
+            {
                 playerController =
                     FindFirstObjectByType<PlayerController>();
+            }
 
             if (playerCombat == null)
+            {
                 playerCombat =
                     FindFirstObjectByType<PlayerCombat>();
+            }
 
             if (gm != null)
                 gm.PhaseChanged += OnPhaseChanged;
@@ -102,15 +106,10 @@ namespace ForestAdventure
             SetPlayerControls(false);
             SetCursorVisible(true);
 
-            if (musicSource != null && backgroundMusic != null)
-            {
-                musicSource.clip = backgroundMusic;
-                musicSource.loop = true;
-                musicSource.Play();
-            }
+            // BGM 已交由 AudioManager 管理，
+            // GameUIController 不再播放背景音樂。
 
             SelectButton(startButton);
-
             UpdateHUD();
         }
 
@@ -130,7 +129,7 @@ namespace ForestAdventure
 
             if (!gameStarted)
             {
-                // 開始畫面可用手把 A 開始
+                // 開始畫面可使用手把 A 開始遊戲
                 if (confirm)
                     StartGame();
 
@@ -140,7 +139,7 @@ namespace ForestAdventure
             if (gameEnded)
                 return;
 
-            // ESC / 手把 Start 暫停與繼續
+            // Esc / 手把 Start：暫停或繼續
             if (keyboardPause || gamepadPause)
             {
                 if (isPaused)
@@ -149,11 +148,12 @@ namespace ForestAdventure
                     PauseGame();
             }
 
-            // 暫停時先不處理全域 A 鍵，
-            // 交由 UI EventSystem 控制目前選取的按鈕。
-
             UpdateHUD();
         }
+
+        // ===========================
+        // 開始遊戲
+        // ===========================
 
         public void StartGame()
         {
@@ -164,8 +164,6 @@ namespace ForestAdventure
             isPaused = false;
             gameEnded = false;
 
-            // 必須先恢復遊戲並解鎖玩家，再載入 Additive Scene。
-            // 否則 LevelSceneManager 會記住 Locked=true，載入後再次鎖住玩家。
             Time.timeScale = 1f;
 
             if (startPanel != null)
@@ -183,19 +181,29 @@ namespace ForestAdventure
             SetPlayerControls(true);
             SetCursorVisible(false);
 
-            Debug.Log($"[GameUI] StartGame 已啟動 | Locked={playerController?.Locked} | TimeScale={Time.timeScale}");
+            LevelSceneManager levelManager =
+                FindFirstObjectByType<LevelSceneManager>();
 
-            LevelSceneManager levelManager = FindFirstObjectByType<LevelSceneManager>();
             if (levelManager != null)
+            {
                 levelManager.BeginGame();
+            }
             else
-                Debug.LogWarning("[GameUI] 找不到 LevelSceneManager，無法載入第一關");
+            {
+                Debug.LogWarning(
+                    "[GameUI] 找不到 LevelSceneManager"
+                );
+            }
 
             PlaySound(startSound);
             UpdateHUD();
 
             Debug.Log("[GameUI] 遊戲開始");
         }
+
+        // ===========================
+        // 暫停遊戲
+        // ===========================
 
         public void PauseGame()
         {
@@ -215,8 +223,12 @@ namespace ForestAdventure
             SelectButton(resumeButton);
             PlaySound(pauseSound);
 
-            Debug.LogWarning($"[GameUI] 遊戲暫停 | TimeScale={Time.timeScale}\n{System.Environment.StackTrace}");
+            Debug.Log("[GameUI] 遊戲暫停");
         }
+
+        // ===========================
+        // 繼續遊戲
+        // ===========================
 
         public void ResumeGame()
         {
@@ -235,8 +247,12 @@ namespace ForestAdventure
 
             PlaySound(clickSound);
 
-            Debug.Log($"[GameUI] 繼續遊戲 | TimeScale={Time.timeScale}");
+            Debug.Log("[GameUI] 繼續遊戲");
         }
+
+        // ===========================
+        // 重新開始
+        // ===========================
 
         public void RestartGame()
         {
@@ -244,10 +260,15 @@ namespace ForestAdventure
 
             Time.timeScale = 1f;
 
-            Scene currentScene = SceneManager.GetActiveScene();
+            Scene currentScene =
+                SceneManager.GetActiveScene();
 
             SceneManager.LoadScene(currentScene.name);
         }
+
+        // ===========================
+        // 關卡狀態變化
+        // ===========================
 
         private void OnPhaseChanged(GamePhase newPhase)
         {
@@ -259,6 +280,10 @@ namespace ForestAdventure
                 ShowResult(newPhase);
             }
         }
+
+        // ===========================
+        // 結算畫面
+        // ===========================
 
         private void ShowResult(GamePhase phase)
         {
@@ -297,30 +322,39 @@ namespace ForestAdventure
             if (resultStats != null && gm != null)
             {
                 resultStats.text =
-                    "擊敗動物：" + gm.Kills + " / " +
+                    "擊敗動物：" +
+                    gm.Kills + " / " +
                     gm.requiredKills + "\n" +
-                    "收集寶石：" + gm.GemsCollectedTotal +
-                    " / " + gm.requiredCollectedGems;
+                    "收集寶石：" +
+                    gm.GemsCollectedTotal + " / " +
+                    gm.requiredCollectedGems;
             }
 
-            if (musicSource != null)
-                musicSource.Stop();
+            // 不再停止背景音樂
+            // AudioManager 會自動切換勝利或失敗 BGM
 
             PlaySound(won ? winSound : loseSound);
 
-            // 結算畫面的重新開始按鈕
-            // 可以在 Inspector 指定 On Click -> RestartGame()
             if (resultPanel != null)
             {
                 Button[] buttons =
-                    resultPanel.GetComponentsInChildren<Button>(true);
+                    resultPanel.GetComponentsInChildren<Button>(
+                        true
+                    );
 
                 if (buttons.Length > 0)
                     SelectButton(buttons[0]);
             }
 
-            Debug.LogWarning($"[GameUI] 遊戲結束：{phase} | TimeScale={Time.timeScale}\n{System.Environment.StackTrace}");
+            Debug.Log(
+                "[GameUI] 遊戲結束：" + phase +
+                " | TimeScale=" + Time.timeScale
+            );
         }
+
+        // ===========================
+        // HUD 更新
+        // ===========================
 
         private void UpdateHUD()
         {
@@ -328,37 +362,46 @@ namespace ForestAdventure
                 return;
 
             int totalSeconds =
-                Mathf.CeilToInt(Mathf.Max(0f, gm.TimeLeft));
+                Mathf.CeilToInt(
+                    Mathf.Max(0f, gm.TimeLeft)
+                );
 
             int minutes = totalSeconds / 60;
             int seconds = totalSeconds % 60;
 
             if (timerText != null)
+            {
                 timerText.text =
                     $"{minutes:00}:{seconds:00}";
+            }
 
             if (phaseText != null)
             {
                 switch (gm.Phase)
                 {
                     case GamePhase.Explore:
-                        phaseText.text = "第一關｜森林探索";
+                        phaseText.text =
+                            "第一關｜森林探索";
                         break;
 
                     case GamePhase.Hunting:
-                        phaseText.text = "第二關｜森林狩獵";
+                        phaseText.text =
+                            "第二關｜森林狩獵";
                         break;
 
                     case GamePhase.Boss:
-                        phaseText.text = "第三關｜熊王挑戰";
+                        phaseText.text =
+                            "第三關｜熊王挑戰";
                         break;
 
                     case GamePhase.Won:
-                        phaseText.text = "冒險成功";
+                        phaseText.text =
+                            "冒險成功";
                         break;
 
                     case GamePhase.Lost:
-                        phaseText.text = "挑戰失敗";
+                        phaseText.text =
+                            "挑戰失敗";
                         break;
                 }
             }
@@ -366,17 +409,23 @@ namespace ForestAdventure
             if (killsText != null)
             {
                 killsText.text =
-                    "擊殺：" + gm.Kills +
-                    "/" + gm.requiredKills;
+                    "擊殺：" +
+                    gm.Kills + "/" +
+                    gm.requiredKills;
             }
 
             if (gemsText != null)
             {
                 gemsText.text =
-                    "寶石：" + gm.GemsCollectedTotal +
-                    "/" + gm.requiredCollectedGems;
+                    "寶石：" +
+                    gm.GemsCollectedTotal + "/" +
+                    gm.requiredCollectedGems;
             }
         }
+
+        // ===========================
+        // 玩家控制
+        // ===========================
 
         private void SetPlayerControls(bool enabled)
         {
@@ -390,6 +439,10 @@ namespace ForestAdventure
                 playerCombat.enabled = enabled;
         }
 
+        // ===========================
+        // 滑鼠顯示
+        // ===========================
+
         private void SetCursorVisible(bool visible)
         {
             Cursor.visible = visible;
@@ -399,23 +452,49 @@ namespace ForestAdventure
                 : CursorLockMode.Locked;
         }
 
+        // ===========================
+        // 選取 UI 按鈕
+        // ===========================
+
         private void SelectButton(Button button)
         {
-            if (EventSystem.current == null || button == null)
+            if (EventSystem.current == null ||
+                button == null)
+            {
                 return;
+            }
 
             EventSystem.current.SetSelectedGameObject(
                 button.gameObject
             );
         }
 
+        // ===========================
+        // UI 音效
+        // ===========================
+
         private void PlaySound(AudioClip clip)
         {
-            if (sfxSource == null || clip == null)
+            if (clip == null)
                 return;
 
-            sfxSource.PlayOneShot(clip);
+            // 優先使用 UI 自己的 AudioSource
+            if (sfxSource != null)
+            {
+                sfxSource.PlayOneShot(clip);
+                return;
+            }
+
+            // 若尚未指定，使用 AudioManager
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.Play(clip);
+            }
         }
+
+        // ===========================
+        // 清除事件
+        // ===========================
 
         private void OnDestroy()
         {
@@ -423,16 +502,32 @@ namespace ForestAdventure
                 gm.PhaseChanged -= OnPhaseChanged;
 
             if (startButton != null)
-                startButton.onClick.RemoveListener(StartGame);
+            {
+                startButton.onClick.RemoveListener(
+                    StartGame
+                );
+            }
 
             if (pauseButton != null)
-                pauseButton.onClick.RemoveListener(PauseGame);
+            {
+                pauseButton.onClick.RemoveListener(
+                    PauseGame
+                );
+            }
 
             if (resumeButton != null)
-                resumeButton.onClick.RemoveListener(ResumeGame);
+            {
+                resumeButton.onClick.RemoveListener(
+                    ResumeGame
+                );
+            }
 
             if (restartButton != null)
-                restartButton.onClick.RemoveListener(RestartGame);
+            {
+                restartButton.onClick.RemoveListener(
+                    RestartGame
+                );
+            }
 
             Time.timeScale = 1f;
         }
