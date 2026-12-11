@@ -8674,10 +8674,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u95DC\u5361\u7D50\u7B97\u8AAA\u660E"
+  m_text: "\u72E9\u7375\u6642\u9593\u5DF2\u7D50\u675F\u3002\n\u672A\u80FD\u5B8C\u6210\u52D5\u7269\u64CA\u6BBA\u53CA\u5BF6\u77F3\u6536\u96C6\u76EE\u6A19\u3002"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 259c04a06a605f34b8c29a866bc57de1, type: 2}
-  m_sharedMaterial: {fileID: 478150075897615261, guid: 259c04a06a605f34b8c29a866bc57de1, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e39e23d0f5f802e41a660b2332ef81fe, type: 2}
+  m_sharedMaterial: {fileID: -8974327460446758108, guid: e39e23d0f5f802e41a660b2332ef81fe, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8743,7 +8743,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1345545351
