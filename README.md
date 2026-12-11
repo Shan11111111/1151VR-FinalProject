@@ -1,10 +1,10 @@
-# 森林冒險（Forest Adventure）
+# Forest huning
 
 Unity3D 虛擬實境應用期末專題，以 **Google Cardboard VR** 搭配 **PS4 手把**操作的第一人稱森林冒險遊戲。玩家依序完成森林探索、動物狩獵及熊王挑戰三個關卡。
 
 ## 一、專題資訊
 
-- **專題名稱：** 森林冒險（Forest Adventure）
+- **專題名稱：** Forest huning
 - **開發工具：** Unity 6.3 LTS、C#
 - **執行平台：** Android（APK）、Unity Editor（開發測試）
 - **VR 裝置：** Google Cardboard
