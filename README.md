@@ -2,9 +2,15 @@
 
 Unity3D 虛擬實境應用期末專題，以 **Google Cardboard VR** 搭配 **PS4 手把**操作的第一人稱森林冒險遊戲。玩家依序完成森林探索、動物狩獵及熊王挑戰三個關卡。
 
+簡報投影片連結:https://canva.link/j1xkddy8tacvur0
+YT demo:https://youtu.be/s2oADpwQyMM
+GitHub連結:https://github.com/Shan11111111/1151VR-FinalProject
+APK檔案連結: https://drive.google.com/file/d/1ZsGiRNsCkswfjvvWxTayBg-tfdLRPd7q/view?usp=sharing
+
+
 ## 一、專題資訊
 
-- **專題名稱：** Forest huning
+- **專題名稱：** Forest hunting
 - **開發工具：** Unity 6.3 LTS、C#
 - **執行平台：** Android（APK）、Unity Editor（開發測試）
 - **VR 裝置：** Google Cardboard
